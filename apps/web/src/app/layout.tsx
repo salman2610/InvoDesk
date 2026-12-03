@@ -2,18 +2,16 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: '#166B50',
+  themeColor: '#030B07',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
-  title: 'InvoDesk | Unified Billing, POS & Business Operations Platform',
-  description: 'Cross-platform GST billing, high-speed retail POS, real-time inventory management, customer khata ledger, and offline synchronization.',
-  keywords: ['GST Billing', 'Retail POS', 'Inventory Management', 'Invoicing Software India', 'Cross-Platform Billing', 'Khata Ledger'],
+  title: 'InvoDesk — Run Your Business With Clarity | Connected POS, Inventory & GST Billing',
+  description: 'Billing, inventory, sales and operations — all in one connected workspace. Offline-first SQLite POS, multi-rate GST & GSTR-1, Khata ledger, and multi-branch retail synchronization.',
+  keywords: ['InvoDesk', 'GST Billing', 'Retail POS', 'Inventory Management', 'Offline SQLite POS', 'GSTR-1 Software', 'Khata Ledger', 'Multi-Branch POS'],
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -27,8 +25,8 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'InvoDesk — GST Billing & Business Operations Platform',
-    description: 'Cross-platform GST billing, high-speed retail POS, real-time inventory management, and khata ledger.',
+    title: 'InvoDesk — Business, Beautifully Connected.',
+    description: 'Billing, inventory, sales and operations — all in one connected workspace.',
     images: ['/branding/banners/invodesk-banner-1920x640.png']
   }
 };
@@ -44,10 +42,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
           rel="stylesheet"
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
