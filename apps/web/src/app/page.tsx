@@ -11,10 +11,8 @@ import './marketing.css';
 import { MarketingNav } from '@/components/marketing/MarketingNav';
 import { HeroAndStorySections } from '@/components/marketing/HeroAndStorySections';
 import { WorkspaceAndPosSection } from '@/components/marketing/WorkspaceAndPosSection';
-import { InventoryInvoiceAnalyticsSection } from '@/components/marketing/InventoryInvoiceAnalyticsSection';
 import { ArchitectureAndDesktopSection } from '@/components/marketing/ArchitectureAndDesktopSection';
 import { ConversionFaqFooterSection } from '@/components/marketing/ConversionFaqFooterSection';
-import { SectionThreadConnector } from '@/components/marketing/SectionThreadConnector';
 import { ParticlePrinterSection } from '@/components/marketing/ParticlePrinterSection';
 
 const InvoiceWebGLStage = dynamic(
@@ -283,37 +281,24 @@ export default function InvoDeskAdvertisingExperience() {
       {/* Navigation + Right-Side Editorial Scroll Spy Rail */}
       <MarketingNav activeSection={activeSection} />
 
-      {/* Main Advertising Narrative Flow */}
+      {/* Main 5-Chapter Advertising Flow (Tight, High-Impact, Zero Bloat) */}
       <main>
-        {/* 04. Hero, 05. Positioning, 06. Disconnected -> Connected Storytelling */}
+        {/* Chapter 1: Hero & Compact Retail Segment Strip */}
         <HeroAndStorySections
           activeHeroModule={activeHeroModule}
           setActiveHeroModule={setActiveHeroModule}
         />
 
-        <SectionThreadConnector fromLabel="Invoice Core" toLabel="POS Workspace" code="t1" />
-
-        {/* 07. Complete Workspace, 08 & 17. Prominent Live POS & GST Checkout Experience */}
-        <WorkspaceAndPosSection />
-
-        <SectionThreadConnector fromLabel="Thermal Print" toLabel="Particle Engine" code="t1b" />
-
-        {/* Interactive 3D Particle Thermal Printer -> Receipt Feed -> Tear -> InvoDesk Logo Morph */}
+        {/* Chapter 2: Full-Bleed Scroll-Triggered 3D Particle Thermal Printer -> Receipt -> InvoDesk Morph */}
         <ParticlePrinterSection />
 
-        <SectionThreadConnector fromLabel="Counter Bill" toLabel="Stock & Tax Ledger" code="t2" />
+        {/* Chapter 3: Complete Workspace 3D Glass Deck & Interactive Live POS / GST / UPI QR Demo */}
+        <WorkspaceAndPosSection />
 
-        {/* 09. Inventory Catalogue, 10. Physical GST Invoice Transformation, 11. Analytics & BI */}
-        <InventoryInvoiceAnalyticsSection />
-
-        <SectionThreadConnector fromLabel="Store Intelligence" toLabel="Offline & Branch Sync" code="t3" />
-
-        {/* 12. Multi-Branch Network, 13. Offline-First SQLite, 14. Engineering, 15. Maturity, 16. Desktop */}
+        {/* Chapter 4: Offline-First SQLite WAL, Engineering, Verified Metrics & Native Desktop Downloads */}
         <ArchitectureAndDesktopSection />
 
-        <SectionThreadConnector fromLabel="Native Engine" toLabel="7-Day Commercial Access" code="t4" />
-
-        {/* 18. Commercial 7-Day Free Week Activation, 19. Editorial FAQ, 20. Final Conversion & Footer */}
+        {/* Chapter 5: 7-Day Free Week Activation, Compact FAQ, Final CTA & Footer */}
         <ConversionFaqFooterSection />
       </main>
 

@@ -576,17 +576,18 @@ export const ParticlePrinterSection: React.FC = () => {
     window.addEventListener('resize', resize);
     resize();
 
-    // Drive stage directly from scroll progress through the 260vh pinned zone
+    const scrollTargetRef = { p: 0 };
+    // Drive A1 (feed), A2 (tear), A3 (morph) directly from scroll progress through 300vh pinned zone
     const onScroll = () => {
       const rect = section.getBoundingClientRect();
       const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      // If user clicked a stage pill, allow scroll to reclaim control once they scroll significantly
-      if (manualStageRef.current !== null && Math.abs(rect.top) > 120) {
+      scrollTargetRef.p = progress;
+      if (manualStageRef.current !== null && Math.abs(rect.top) > 160) {
         manualStageRef.current = null;
       }
       if (manualStageRef.current !== null) return;
-      const next = progress < 0.16 ? 0 : progress < 0.45 ? 1 : progress < 0.72 ? 2 : 3;
+      const next = progress < 0.14 ? 0 : progress < 0.45 ? 1 : progress < 0.72 ? 2 : 3;
       if (next !== stageRef.current) {
         stageRef.current = next;
         setActiveStage(next);
@@ -666,16 +667,30 @@ export const ParticlePrinterSection: React.FC = () => {
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const time = clock.elapsedTime;
-      introT = Math.min(1, introT + dt / 2.4);
-      const st = stageRef.current;
+      introT = Math.min(1, introT + dt / 1.6);
 
-      const t3 = st >= 3 && A2 > 0.985 ? 1 : 0;
-      const t2 = st >= 2 && A1 > 0.985 ? 1 : A3 > 0.02 ? 1 : 0;
-      const t1 = st >= 1 && introT >= 1 ? 1 : A2 > 0.02 ? 1 : 0;
-      const mv = (a: number, t: number, r: number) => a + Math.max(-r * dt, Math.min(r * dt, t - a));
-      A1 = mv(A1, t1, R_FEED);
-      A2 = mv(A2, t2, R_TEAR);
-      A3 = mv(A3, t3, R_MORPH);
+      let t1 = 0, t2 = 0, t3 = 0;
+      if (manualStageRef.current !== null) {
+        const st = manualStageRef.current;
+        t3 = st >= 3 && A2 > 0.95 ? 1 : 0;
+        t2 = st >= 2 && A1 > 0.95 ? 1 : A3 > 0.02 ? 1 : 0;
+        t1 = st >= 1 && introT >= 1 ? 1 : A2 > 0.02 ? 1 : 0;
+        const mv = (a: number, t: number, r: number) => a + Math.max(-r * dt, Math.min(r * dt, t - a));
+        A1 = mv(A1, t1, R_FEED);
+        A2 = mv(A2, t2, R_TEAR);
+        A3 = mv(A3, t3, R_MORPH);
+      } else {
+        // Direct 1:1 scroll-scrubbing so animation completes right as you finish scrolling the pinned theater!
+        const p = scrollTargetRef.p;
+        const targetA1 = Math.min(1, Math.max(0, (p - 0.06) / 0.36));
+        const targetA2 = Math.min(1, Math.max(0, (p - 0.44) / 0.24));
+        const targetA3 = Math.min(1, Math.max(0, (p - 0.70) / 0.25));
+        const lerpRate = Math.min(1, dt * 8);
+        A1 += (targetA1 - A1) * lerpRate;
+        A2 += (targetA2 - A2) * lerpRate;
+        A3 += (targetA3 - A3) * lerpRate;
+        t1 = targetA1;
+      }
 
       const Fp = RL * sm(A1),
         tearE = sm(A2),
@@ -886,7 +901,7 @@ export const ParticlePrinterSection: React.FC = () => {
       ref={sectionRef}
       style={{
         position: 'relative',
-        height: '220vh',
+        height: '300vh',
         zIndex: 3
       }}
     >

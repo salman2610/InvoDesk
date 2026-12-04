@@ -442,65 +442,20 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
       </section>
 
       {/* =====================================================================
-          05. TRUST AND BUSINESS POSITIONING
-          Headline: "Built for the way businesses actually work."
+          05. TRUST AND BUSINESS POSITIONING (Compact Editorial Marquee Strip)
           ===================================================================== */}
       <section
         id="positioning"
         style={{
           position: 'relative',
           zIndex: 3,
-          padding: '56px 0 88px',
+          padding: '28px 0',
           borderTop: '1px solid rgba(180, 255, 190, 0.1)',
           borderBottom: '1px solid rgba(180, 255, 190, 0.1)',
-          background: 'linear-gradient(180deg, rgba(7, 19, 13, 0.65) 0%, rgba(3, 11, 7, 0.85) 100%)'
+          background: 'rgba(5, 14, 10, 0.88)'
         }}
       >
-        <div className="id-container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: 24,
-              marginBottom: 38
-            }}
-          >
-            <div>
-              <div className="id-eyebrow" style={{ marginBottom: 14 }}>
-                RETAIL &amp; MULTI-BRANCH POSITIONING
-              </div>
-              <h2 className="id-headline-lg">
-                Built for the way businesses{' '}
-                <span className="id-serif-accent">actually work.</span>
-              </h2>
-            </div>
-
-            <p
-              style={{
-                maxWidth: 430,
-                fontSize: '0.94rem',
-                lineHeight: 1.6,
-                color: '#A5AEA7'
-              }}
-            >
-              Purpose-engineered for Indian retail counters where checkout speed, multi-slab GST compliance,
-              neighborhood Khata credit, and offline resilience determine daily operations.
-            </p>
-          </div>
-        </div>
-
-        {/* Editorial Horizontal Business-Category Strip */}
-        <div
-          style={{
-            overflow: 'hidden',
-            borderTop: '1px solid rgba(180, 255, 190, 0.1)',
-            borderBottom: '1px solid rgba(180, 255, 190, 0.1)',
-            padding: '20px 0',
-            background: 'rgba(3, 11, 7, 0.55)'
-          }}
-        >
+        <div style={{ overflow: 'hidden' }}>
           <div className="id-category-marquee">
             {[...BUSINESS_SEGMENTS, ...BUSINESS_SEGMENTS].map((seg, i) => (
               <div
@@ -508,8 +463,8 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 16,
-                  padding: '0 38px',
+                  gap: 14,
+                  padding: '0 34px',
                   borderRight: '1px solid rgba(180, 255, 190, 0.12)',
                   whiteSpace: 'nowrap'
                 }}
@@ -517,8 +472,8 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 <span
                   style={{
                     fontFamily: 'var(--font-serif)',
-                    fontSize: '1.65rem',
-                    color: '#F3F3EF',
+                    fontSize: '1.45rem',
+                    color: '#F5F6F2',
                     letterSpacing: '-0.01em'
                   }}
                 >
@@ -527,11 +482,11 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 <span
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.68rem',
+                    fontSize: '0.66rem',
                     color: '#73FF75',
-                    background: 'rgba(0, 61, 35, 0.45)',
+                    background: 'rgba(0, 61, 35, 0.48)',
                     border: '1px solid rgba(180, 255, 190, 0.16)',
-                    padding: '4px 10px',
+                    padding: '3px 9px',
                     borderRadius: 9999,
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em'
@@ -541,137 +496,6 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 </span>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Verified Engineering Trust Signals Strip (Zero Fake Logos) */}
-        <div className="id-container" style={{ marginTop: 30 }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: 16
-            }}
-          >
-            {[
-              {
-                label: 'LOCAL PERSISTENCE',
-                val: 'SQLite WAL (0600)',
-                sub: 'Up to 5,000 offline bills queued per terminal'
-              },
-              {
-                label: 'CONCURRENCY VERIFIED',
-                val: '15 POS Terminals / Branch',
-                sub: 'PostgreSQL SELECT FOR UPDATE row locks'
-              },
-              {
-                label: 'INDIAN TAX ENGINE',
-                val: '0% • 5% • 12% • 18% • 28%',
-                sub: 'CGST/SGST, IGST, HSN & GSTR-1 export'
-              },
-              {
-                label: 'COUNTER HARDWARE',
-                val: 'ESC/POS 80mm & 58mm',
-                sub: 'USB HID <40ms barcode burst & drawer kick'
-              }
-            ].map(signal => (
-              <div
-                key={signal.label}
-                style={{
-                  padding: '16px 18px',
-                  borderRadius: 14,
-                  background: 'rgba(7, 19, 13, 0.55)',
-                  border: '1px solid rgba(180, 255, 190, 0.1)'
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.66rem',
-                    color: '#73FF75',
-                    letterSpacing: '0.1em',
-                    marginBottom: 6
-                  }}
-                >
-                  {signal.label}
-                </div>
-                <div style={{ fontSize: '0.98rem', fontWeight: 600, color: '#F3F3EF', marginBottom: 4 }}>
-                  {signal.val}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#A5AEA7', lineHeight: 1.45 }}>{signal.sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          06. COMPACT PROBLEM -> CONNECTED WORKSPACE TRANSITION
-          ===================================================================== */}
-      <section
-        id="problem-story"
-        ref={problemSectionRef}
-        style={{
-          position: 'relative',
-          zIndex: 3,
-          padding: 'clamp(52px, 6vw, 80px) 0'
-        }}
-      >
-        <div className="id-container">
-          <div
-            className="id-glass-card"
-            style={{
-              padding: 'clamp(28px, 4vw, 44px)',
-              borderRadius: 24,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-              gap: 32,
-              alignItems: 'center'
-            }}
-          >
-            <div>
-              <div className="id-eyebrow" style={{ marginBottom: 14 }}>
-                ONE CONNECTED WORKSPACE
-              </div>
-              <h2 className="id-headline-lg" style={{ marginBottom: 14 }}>
-                Too many tools.
-                <br />
-                One <span className="id-serif-accent">solution.</span>
-              </h2>
-              <p className="id-body-lead" style={{ fontSize: '0.94rem' }}>
-                Replace disconnected billing registers, stock sheets, paper Khatas, and manual tax
-                filings with one unified ledger.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              {FRICTION_FRAGMENTS.map(frag => (
-                <div
-                  key={frag.id}
-                  style={{
-                    padding: '10px 14px',
-                    borderRadius: 12,
-                    background: 'rgba(0, 61, 35, 0.42)',
-                    border: '1px solid rgba(115, 255, 117, 0.24)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    fontSize: '0.82rem',
-                    color: '#F5F6F2'
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: '50%',
-                      background: '#39F500'
-                    }}
-                  />
-                  <span>{frag.title}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

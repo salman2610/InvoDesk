@@ -292,35 +292,27 @@ function sampleThermalSheetPoint(
   scroll: number,
   target: THREE.Vector3
 ): THREE.Vector3 {
-  const height = 3.45 * THREE.MathUtils.lerp(0.45, 1.0, unfold);
-  // t=0 is TOP of paper, t=1 is BOTTOM of paper
+  const height = 3.45 * THREE.MathUtils.lerp(0.5, 1.0, unfold);
   const s = 0.5 - t; // +0.5 at top, -0.5 at bottom
 
-  // Slight natural lean to the right at top, sweeping softly left at bottom
-  let x = s * 0.56 - 0.1 * Math.sin(t * Math.PI);
+  let x = s * 0.52 - 0.08 * Math.sin(t * Math.PI);
   let y = s * height;
-  let z = 0.08 * Math.sin(t * Math.PI * 1.6);
+  let z = 0.06 * Math.sin(t * Math.PI * 1.5);
 
-  // Gentle top roll curl (keeps INVOICE & GST VERIFIED cleanly readable on the front face below navbar!)
-  if (t < 0.14) {
-    const k = (0.14 - t) / 0.14;
-    const angle = k * Math.PI * 0.48;
-    const radius = 0.34;
-    y = 0.36 * height + Math.sin(angle) * radius * 0.65;
-    z -= (1 - Math.cos(angle)) * radius * 1.1;
-    x += k * 0.06;
-  }
+  // Smooth, continuous C2 top roll curl (no sharp kink or jagged crease)
+  const topFactor = Math.pow(Math.max(0, 1 - t / 0.22), 2);
+  y -= topFactor * 0.14;
+  z -= topFactor * 0.42;
+  x += topFactor * 0.08;
 
-  // Bottom gentle forward curl resting above the glowing emerald floor
-  if (t > 0.78) {
-    const k = (t - 0.78) / 0.22;
-    z += Math.sin(k * Math.PI * 0.6) * 0.3;
-    x -= k * 0.2;
-  }
+  // Smooth bottom forward curl above the emerald floor glow
+  const botFactor = Math.pow(Math.max(0, (t - 0.72) / 0.28), 2);
+  z += botFactor * 0.32;
+  x -= botFactor * 0.18;
 
-  // Subtle living breath + scroll curl
-  const wave = Math.sin(t * Math.PI * 2.2 - time * 1.1) * 0.03;
-  const scrollBend = Math.sin(t * Math.PI * 2.0 - scroll * Math.PI * 4.0) * 0.11 * Math.min(1, scroll * 4.0);
+  // Gentle living breath
+  const wave = Math.sin(t * Math.PI * 2.0 - time * 1.0) * 0.028;
+  const scrollBend = Math.sin(t * Math.PI * 2.0 - scroll * Math.PI * 3.0) * 0.1 * Math.min(1, scroll * 4.0);
   z += wave + scrollBend;
 
   target.set(x, y, z);
@@ -481,29 +473,31 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
     emblemMesh.renderOrder = 3;
     glassGroup.add(emblemMesh);
 
-    // 3. GLOWING EMERALD ORBITAL ENERGY RINGS WRAPPING AROUND PAPER & GLASS
-    const ringGeo1 = new THREE.TorusGeometry(1.78, 0.016, 12, 100);
+    // 3. GLOWING EMERALD ORBITAL ENERGY RINGS (Positioned cleanly BEHIND paper & glass squircle!)
+    const ringGeo1 = new THREE.TorusGeometry(1.92, 0.018, 12, 100);
     const ringMat1 = new THREE.MeshBasicMaterial({
       color: '#39F500',
       transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-    ring1.rotation.set(1.22, 0.35, -0.2);
-    ring1.position.set(-0.08, -0.05, -0.08);
+    ring1.rotation.set(1.26, 0.32, -0.2);
+    ring1.position.set(-0.08, -0.04, -0.58);
     rootGroup.add(ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(1.52, 0.01, 10, 90);
+    const ringGeo2 = new THREE.TorusGeometry(1.58, 0.012, 10, 90);
     const ringMat2 = new THREE.MeshBasicMaterial({
       color: '#73FF75',
       transparent: true,
-      opacity: 0.45,
-      blending: THREE.AdditiveBlending
+      opacity: 0.4,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-    ring2.rotation.set(-1.18, 0.42, 0.15);
-    ring2.position.set(-0.12, 0.18, -0.15);
+    ring2.rotation.set(-1.18, 0.4, 0.15);
+    ring2.position.set(-0.14, 0.18, -0.68);
     rootGroup.add(ring2);
 
     // 4. EMERALD FLOOR REFLECTION POOL GLOW (Matches Reference Image bottom glow!)

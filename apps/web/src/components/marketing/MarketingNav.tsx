@@ -12,21 +12,17 @@ interface MarketingNavProps {
 
 const NAV_DROPDOWNS = {
   product: [
+    { label: '3D Particle Thermal Engine', desc: 'Scroll-triggered print → tear → morph', href: '#particle-printer' },
     { label: 'Complete Workspace', desc: 'Connected billing, stock & ledger', href: '#workspace' },
-    { label: 'POS & GST Billing', desc: 'Interactive 3-second checkout counter', href: '#pos-showcase' },
-    { label: 'Inventory & Catalog', desc: 'Live stock levels, HSN & alerts', href: '#inventory-showcase' },
-    { label: 'Tax Invoicing', desc: 'A4 GST invoices & 80mm thermal slips', href: '#invoicing-showcase' },
-    { label: 'Business Analytics', desc: 'Sales velocity, Khata & GSTR-1', href: '#analytics-showcase' }
+    { label: 'POS & GST Billing', desc: 'Interactive 3-second checkout counter', href: '#pos-showcase' }
   ],
   solutions: [
     { label: 'Retail Segments', desc: 'Supermarkets, pharmacies, fashion & grocery', href: '#positioning' },
-    { label: 'Multi-Branch Sync', desc: 'Isolated catalogs & centralized control', href: '#multi-branch' },
     { label: 'Offline-First SQLite', desc: 'Zero-downtime local counter billing', href: '#offline-first' },
     { label: 'Native Desktop Apps', desc: 'Windows 10/11 & Linux standalone builds', href: '#desktop-downloads' }
   ],
   resources: [
     { label: 'Live POS Experience', desc: 'Test barcode scan & thermal receipt', href: '#live-demo' },
-    { label: 'Engineering & Security', desc: 'PostgreSQL locks, WAL & audit logs', href: '#engineering' },
     { label: 'Verified Metrics', desc: 'Automated test & hardware matrix', href: '#maturity' },
     { label: 'Questions & Answers', desc: 'Trial permissions & hardware FAQ', href: '#faq' }
   ]
