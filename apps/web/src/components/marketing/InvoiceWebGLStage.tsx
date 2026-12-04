@@ -292,27 +292,30 @@ function sampleThermalSheetPoint(
   scroll: number,
   target: THREE.Vector3
 ): THREE.Vector3 {
-  const height = 3.45 * THREE.MathUtils.lerp(0.5, 1.0, unfold);
+  // Smooth, narrower 80mm thermal paper proportions + subtle paper-roll origin curl
+  const height = 4.25 * THREE.MathUtils.lerp(0.55, 1.0, unfold);
   const s = 0.5 - t; // +0.5 at top, -0.5 at bottom
 
-  let x = s * 0.52 - 0.08 * Math.sin(t * Math.PI);
+  let x = s * 0.44 - 0.08 * Math.sin(t * Math.PI);
   let y = s * height;
   let z = 0.06 * Math.sin(t * Math.PI * 1.5);
 
-  // Smooth, continuous C2 top roll curl (no sharp kink or jagged crease)
-  const topFactor = Math.pow(Math.max(0, 1 - t / 0.22), 2);
-  y -= topFactor * 0.14;
-  z -= topFactor * 0.42;
-  x += topFactor * 0.08;
+  // Top paper-roll origin curl (smooth cylindrical feed from roll)
+  const topFactor = Math.pow(Math.max(0, 1 - t / 0.2), 2);
+  y -= topFactor * 0.18;
+  z -= topFactor * 0.46;
+  x += topFactor * 0.06;
 
-  // Smooth bottom forward curl above the emerald floor glow
+  // Bottom thermal tail curl
   const botFactor = Math.pow(Math.max(0, (t - 0.72) / 0.28), 2);
-  z += botFactor * 0.32;
-  x -= botFactor * 0.18;
+  z += botFactor * 0.34;
+  x -= botFactor * 0.16;
 
-  // Gentle living breath
-  const wave = Math.sin(t * Math.PI * 2.0 - time * 1.0) * 0.028;
-  const scrollBend = Math.sin(t * Math.PI * 2.0 - scroll * Math.PI * 3.0) * 0.1 * Math.min(1, scroll * 4.0);
+  // Scroll-driven vertical unroll + gentle flutter
+  const wave = Math.sin(t * Math.PI * 2.2 - time * 1.05) * 0.028;
+  const scrollUnroll = Math.min(1, scroll * 6.0);
+  y -= scrollUnroll * 0.32 * (1 - t);
+  const scrollBend = Math.sin(t * Math.PI * 2.0 - scroll * Math.PI * 3.5) * 0.11 * scrollUnroll;
   z += wave + scrollBend;
 
   target.set(x, y, z);
@@ -386,33 +389,45 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
     rootGroup.position.set(getBaseXOffset(container.clientWidth), -0.05, 0);
     scene.add(rootGroup);
 
-    // 1. SOLID 3D THERMAL PAPER SHEET (Zero transparency glitches!)
-    const segW = isMobile ? 14 : 20;
-    const segL = isMobile ? 60 : 88;
-    const sheetWidth = isMobile ? 2.15 : 2.55;
-    const sheetGeo = new THREE.PlaneGeometry(sheetWidth, 3.9, segW, segL);
+    // 1. SOLID 80mm THERMAL PAPER SHEET (Longer, narrower, thinner, curled edges + roll origin)
+    const segW = isMobile ? 16 : 24;
+    const segL = isMobile ? 64 : 96;
+    const sheetWidth = isMobile ? 1.68 : 1.96;
+    const sheetGeo = new THREE.PlaneGeometry(sheetWidth, 4.25, segW, segL);
     const invoiceTex = createReferenceInvoiceTexture();
     invoiceTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
     const sheetMat = new THREE.MeshStandardMaterial({
       map: invoiceTex,
       side: THREE.DoubleSide,
-      roughness: 0.65,
-      metalness: 0.02,
+      roughness: 0.72,
+      metalness: 0.01,
       emissive: new THREE.Color('#041C10'),
-      emissiveIntensity: 0.05,
+      emissiveIntensity: 0.04,
       transparent: false
     });
     const sheetMesh = new THREE.Mesh(sheetGeo, sheetMat);
     rootGroup.add(sheetMesh);
 
-    // 2. TRANSLUCENT EMERALD GLASS SQUIRCLE EMBLEM (Left edge intersecting paper, matching reference!)
+    // Subtle cylindrical thermal paper-roll origin tucked behind top curl
+    const rollGeo = new THREE.CylinderGeometry(0.24, 0.24, sheetWidth * 0.96, 28);
+    const rollMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#E8EFEA'),
+      roughness: 0.65,
+      metalness: 0.02
+    });
+    const rollMesh = new THREE.Mesh(rollGeo, rollMat);
+    rollMesh.rotation.z = Math.PI / 2 - 0.14;
+    rollMesh.position.set(0.18, 1.72, -0.52);
+    rootGroup.add(rollMesh);
+
+    // 2. TRANSLUCENT EMERALD GLASS SQUIRCLE EMBLEM (14% smaller, moved forward & left so invoice content stays clear!)
     const glassGroup = new THREE.Group();
-    glassGroup.position.set(-1.32, -0.08, 0.52);
-    glassGroup.rotation.set(0.08, 0.24, -0.06);
+    glassGroup.position.set(-1.38, -0.14, 0.72);
+    glassGroup.rotation.set(0.06, 0.28, -0.05);
     rootGroup.add(glassGroup);
 
-    const sqSize = isMobile ? 1.05 : 1.24;
+    const sqSize = isMobile ? 0.9 : 1.06;
     const sqRadius = 0.24;
     const half = sqSize / 2;
     const shape = new THREE.Shape();
@@ -473,31 +488,31 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
     emblemMesh.renderOrder = 3;
     glassGroup.add(emblemMesh);
 
-    // 3. GLOWING EMERALD ORBITAL ENERGY RINGS (Positioned cleanly BEHIND paper & glass squircle!)
-    const ringGeo1 = new THREE.TorusGeometry(1.92, 0.018, 12, 100);
+    // 3. THIN, SOFT EMERALD ORBITAL RINGS (Subtle glow behind paper — never competes with invoice!)
+    const ringGeo1 = new THREE.TorusGeometry(1.88, 0.006, 10, 110);
     const ringMat1 = new THREE.MeshBasicMaterial({
-      color: '#39F500',
+      color: '#22C55E',
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.24,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
     ring1.rotation.set(1.26, 0.32, -0.2);
-    ring1.position.set(-0.08, -0.04, -0.58);
+    ring1.position.set(-0.1, -0.04, -0.72);
     rootGroup.add(ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(1.58, 0.012, 10, 90);
+    const ringGeo2 = new THREE.TorusGeometry(1.52, 0.0045, 8, 96);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: '#73FF75',
+      color: '#39F500',
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.16,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.set(-1.18, 0.4, 0.15);
-    ring2.position.set(-0.14, 0.18, -0.68);
+    ring2.position.set(-0.14, 0.18, -0.82);
     rootGroup.add(ring2);
 
     // 4. EMERALD FLOOR REFLECTION POOL GLOW (Matches Reference Image bottom glow!)
@@ -556,8 +571,11 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
 
         for (let c = 0; c < cols; c++) {
           const idx = r * cols + c;
-          const across = (c / segW - 0.5) * sheetWidth;
-          const camber = Math.cos((c / segW - 0.5) * Math.PI) * 0.05;
+          const uNorm = c / segW - 0.5; // -0.5 .. +0.5
+          const across = uNorm * sheetWidth;
+          // Curled lateral edges like real thin 80mm thermal paper + subtle center arch
+          const edgeCurl = Math.pow(Math.abs(uNorm) * 2.0, 2.2) * 0.14;
+          const camber = Math.cos(uNorm * Math.PI) * 0.04 - edgeCurl;
 
           posAttr.setXYZ(
             idx,
@@ -629,35 +647,44 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
       const isSmallScreen = container.clientWidth < 960;
       const desktopOffset = getBaseXOffset(container.clientWidth);
 
-      // Visible in Hero (0..0.16) and Final CTA (0.85..1.0); gracefully exits during mid-page interactive sections
-      const stageActive = scrollProgress < 0.18 || scrollProgress > 0.85;
+      // Visible in Hero (0..0.22) and Final CTA (0.85..1.0)
+      const stageActive = scrollProgress < 0.22 || scrollProgress > 0.85;
       rootGroup.visible = stageActive;
 
       if (stageActive) {
+        const foldProgress =
+          scrollProgress < 0.22 ? Math.min(1, Math.max(0, (scrollProgress - 0.08) / 0.12)) : 0;
+
         const xPos =
-          scrollProgress < 0.18
-            ? THREE.MathUtils.lerp(desktopOffset, desktopOffset * 0.72, scrollProgress / 0.18)
+          scrollProgress < 0.22
+            ? THREE.MathUtils.lerp(desktopOffset, desktopOffset * 0.55, scrollProgress / 0.22)
             : desktopOffset * 0.92;
-        const heroBaseY = isSmallScreen ? -1.4 : -0.18;
+        const heroBaseY = isSmallScreen ? -1.4 : -0.14;
         const yPos =
-          scrollProgress < 0.18
-            ? THREE.MathUtils.lerp(heroBaseY, heroBaseY - 1.5, scrollProgress / 0.18)
+          scrollProgress < 0.22
+            ? THREE.MathUtils.lerp(heroBaseY, heroBaseY - 1.35, scrollProgress / 0.22)
             : THREE.MathUtils.lerp(-1.6, -0.1, (scrollProgress - 0.85) / 0.15);
 
         rootGroup.scale.setScalar(isSmallScreen ? 0.74 : 1.0);
         rootGroup.position.x = xPos + pointer.x * 0.18;
         rootGroup.position.y = yPos + pointer.y * 0.12;
-        rootGroup.rotation.y = -0.18 + pointer.x * 0.16 - scrollProgress * 0.6;
+        rootGroup.rotation.y = -0.18 + pointer.x * 0.16 - scrollProgress * 0.55;
         rootGroup.rotation.x = 0.04 - pointer.y * 0.08;
 
-        // Animate rings subtly
-        ring1.rotation.z = -0.2 + animTime * 0.18;
-        ring2.rotation.z = 0.15 - animTime * 0.14;
+        // Scroll-driven fold: thermal sheet folds neatly into the InvoDesk application icon
+        sheetMesh.scale.set(1 - foldProgress * 0.75, 1 - foldProgress * 0.78, 1);
+        sheetMesh.position.x = -foldProgress * 1.1;
+        rollMesh.visible = foldProgress < 0.35;
 
-        // Glass squircle parallax
-        glassGroup.rotation.x = 0.08 - pointer.y * 0.18 + Math.sin(animTime * 0.8) * 0.03;
-        glassGroup.rotation.y = 0.24 + pointer.x * 0.22 + Math.cos(animTime * 0.7) * 0.03;
-        glassGroup.position.z = 0.52 + (activeModuleRef.current ? 0.14 : 0);
+        // Animate rings subtly
+        ring1.rotation.z = -0.2 + animTime * 0.14;
+        ring2.rotation.z = 0.15 - animTime * 0.11;
+
+        // Glass squircle parallax + grows slightly as paper folds into it
+        glassGroup.rotation.x = 0.06 - pointer.y * 0.18 + Math.sin(animTime * 0.8) * 0.03;
+        glassGroup.rotation.y = 0.28 + pointer.x * 0.22 + Math.cos(animTime * 0.7) * 0.03;
+        glassGroup.position.z = 0.72 + (activeModuleRef.current ? 0.14 : 0) + foldProgress * 0.35;
+        glassGroup.scale.setScalar(1.0 + foldProgress * 0.24);
 
         pointerLight.position.set(pointer.x * 3.2, pointer.y * 2.4, 2.8);
         updateSheetVertices(introProgress, animTime, scrollProgress);
@@ -677,6 +704,8 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
 
       sheetGeo.dispose();
       sheetMat.dispose();
+      rollGeo.dispose();
+      rollMat.dispose();
       invoiceTex.dispose();
       glassGeo.dispose();
       glassMat.dispose();
