@@ -592,6 +592,8 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
     const pointer = { targetX: 0, targetY: 0, x: 0, y: 0 };
     let scrollProgress = 0;
     let targetScroll = 0;
+    let heroExit = 0;
+    let targetHeroExit = 0;
     const introStart = performance.now();
     let isDocumentVisible = true;
     let rafId = 0;
@@ -604,6 +606,7 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
     const onScroll = () => {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      targetHeroExit = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.92)));
     };
 
     const onVisibilityChange = () => {
@@ -640,6 +643,7 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
       pointer.x += (pointer.targetX - pointer.x) * 0.07;
       pointer.y += (pointer.targetY - pointer.y) * 0.07;
       scrollProgress += (targetScroll - scrollProgress) * 0.08;
+      heroExit += (targetHeroExit - heroExit) * 0.12;
 
       const animTime = prefersReducedMotion ? 0 : elapsed;
       floorMat.uniforms.uTime.value = animTime;
@@ -647,47 +651,48 @@ export const InvoiceWebGLStage: React.FC<InvoiceWebGLStageProps> = ({ activeModu
       const isSmallScreen = container.clientWidth < 960;
       const desktopOffset = getBaseXOffset(container.clientWidth);
 
-      // Visible in Hero (0..0.22) and Final CTA (0.85..1.0)
-      const stageActive = scrollProgress < 0.22 || scrollProgress > 0.85;
+      // Visible in Hero (heroExit < 0.96) and Final CTA (scrollProgress > 0.86)
+      const inHero = heroExit < 0.96;
+      const inFinal = scrollProgress > 0.86;
+      const stageActive = inHero || inFinal;
       rootGroup.visible = stageActive;
 
       if (stageActive) {
-        const foldProgress =
-          scrollProgress < 0.22 ? Math.min(1, Math.max(0, (scrollProgress - 0.08) / 0.12)) : 0;
+        const foldProgress = inHero ? Math.min(1, Math.max(0, (heroExit - 0.38) / 0.55)) : 0;
+        const exitFade = inHero ? Math.max(0, 1 - Math.max(0, (heroExit - 0.78) / 0.18)) : 1;
 
-        const xPos =
-          scrollProgress < 0.22
-            ? THREE.MathUtils.lerp(desktopOffset, desktopOffset * 0.55, scrollProgress / 0.22)
-            : desktopOffset * 0.92;
+        const xPos = inHero
+          ? THREE.MathUtils.lerp(desktopOffset, desktopOffset * 0.68, heroExit)
+          : desktopOffset * 0.92;
         const heroBaseY = isSmallScreen ? -1.4 : -0.14;
-        const yPos =
-          scrollProgress < 0.22
-            ? THREE.MathUtils.lerp(heroBaseY, heroBaseY - 1.35, scrollProgress / 0.22)
-            : THREE.MathUtils.lerp(-1.6, -0.1, (scrollProgress - 0.85) / 0.15);
+        const yPos = inHero
+          ? THREE.MathUtils.lerp(heroBaseY, heroBaseY - 0.35, heroExit)
+          : THREE.MathUtils.lerp(-1.4, -0.1, (scrollProgress - 0.86) / 0.14);
 
-        rootGroup.scale.setScalar(isSmallScreen ? 0.74 : 1.0);
+        rootGroup.scale.setScalar((isSmallScreen ? 0.74 : 1.0) * (0.25 + 0.75 * exitFade));
         rootGroup.position.x = xPos + pointer.x * 0.18;
         rootGroup.position.y = yPos + pointer.y * 0.12;
-        rootGroup.rotation.y = -0.18 + pointer.x * 0.16 - scrollProgress * 0.55;
+        rootGroup.rotation.y = -0.18 + pointer.x * 0.16 - heroExit * 0.38;
         rootGroup.rotation.x = 0.04 - pointer.y * 0.08;
 
-        // Scroll-driven fold: thermal sheet folds neatly into the InvoDesk application icon
-        sheetMesh.scale.set(1 - foldProgress * 0.75, 1 - foldProgress * 0.78, 1);
-        sheetMesh.position.x = -foldProgress * 1.1;
-        rollMesh.visible = foldProgress < 0.35;
+        // Scroll-driven fold: thermal sheet unrolls then folds neatly into the InvoDesk application icon
+        sheetMesh.scale.set(1 - foldProgress * 0.82, 1 - foldProgress * 0.82, 1);
+        sheetMesh.position.x = -foldProgress * 1.15;
+        sheetMesh.visible = foldProgress < 0.92;
+        rollMesh.visible = foldProgress < 0.28;
 
         // Animate rings subtly
         ring1.rotation.z = -0.2 + animTime * 0.14;
         ring2.rotation.z = 0.15 - animTime * 0.11;
 
-        // Glass squircle parallax + grows slightly as paper folds into it
+        // Glass squircle parallax + grows as paper folds into it
         glassGroup.rotation.x = 0.06 - pointer.y * 0.18 + Math.sin(animTime * 0.8) * 0.03;
         glassGroup.rotation.y = 0.28 + pointer.x * 0.22 + Math.cos(animTime * 0.7) * 0.03;
-        glassGroup.position.z = 0.72 + (activeModuleRef.current ? 0.14 : 0) + foldProgress * 0.35;
-        glassGroup.scale.setScalar(1.0 + foldProgress * 0.24);
+        glassGroup.position.z = 0.72 + (activeModuleRef.current ? 0.14 : 0) + foldProgress * 0.38;
+        glassGroup.scale.setScalar(1.0 + foldProgress * 0.28);
 
         pointerLight.position.set(pointer.x * 3.2, pointer.y * 2.4, 2.8);
-        updateSheetVertices(introProgress, animTime, scrollProgress);
+        updateSheetVertices(introProgress, animTime, heroExit);
       }
 
       renderer.render(scene, camera);

@@ -298,7 +298,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       color="#39F500"
                       style={{ marginTop: 2, flexShrink: 0 }}
                     />
-                    <span style={{ color: '#F3F3EF', lineHeight: 1.45 }}>{point}</span>
+                    <span style={{ color: 'var(--id-text-primary)', lineHeight: 1.45 }}>{point}</span>
                   </div>
                 ))}
               </div>
@@ -327,7 +327,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       borderRadius: 9999,
                       background: 'rgba(57, 245, 0, 0.16)',
                       border: '1px solid #39F500',
-                      color: '#73FF75',
+                      color: 'var(--id-emerald-highlight)',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.72rem',
                       marginBottom: 16
@@ -342,13 +342,13 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       fontFamily: 'var(--font-serif)',
                       fontSize: '2.35rem',
                       lineHeight: 1.05,
-                      color: '#F3F3EF',
+                      color: 'var(--id-text-primary)',
                       marginBottom: 8
                     }}
                   >
                     Welcome, <span className="id-serif-accent">{successData.businessName}</span>
                   </h3>
-                  <p style={{ fontSize: '0.9rem', color: '#A5AEA7', marginBottom: 24 }}>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--id-text-secondary)', marginBottom: 24 }}>
                     Your store workspace, branch catalog, and terminal license token are live.
                   </p>
 
@@ -360,7 +360,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       gap: 10,
                       padding: '16px',
                       borderRadius: 16,
-                      background: 'rgba(3, 11, 7, 0.82)',
+                      background: 'var(--id-bg-surface-deep)',
                       border: '1px solid rgba(115, 255, 117, 0.25)',
                       textAlign: 'center',
                       marginBottom: 22
@@ -387,7 +387,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                           style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: '0.64rem',
-                            color: '#A5AEA7',
+                            color: 'var(--id-text-secondary)',
                             textTransform: 'uppercase'
                           }}
                         >
@@ -402,7 +402,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     style={{
                       padding: '16px 18px',
                       borderRadius: 14,
-                      background: 'rgba(3, 11, 7, 0.72)',
+                      background: 'var(--id-bg-surface-deep)',
                       border: '1px solid rgba(180, 255, 190, 0.14)',
                       marginBottom: 24,
                       display: 'flex',
@@ -412,9 +412,9 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ color: '#A5AEA7' }}>Assigned Terminal Code</span>
+                      <span style={{ color: 'var(--id-text-secondary)' }}>Assigned Terminal Code</span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        <code style={{ fontFamily: 'var(--font-mono)', color: '#73FF75', fontWeight: 600 }}>
+                        <code style={{ fontFamily: 'var(--font-mono)', color: 'var(--id-emerald-highlight)', fontWeight: 600 }}>
                           {successData.terminalCode}
                         </code>
                         <button
@@ -434,12 +434,12 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                      <span style={{ color: '#A5AEA7', flexShrink: 0 }}>Trial License JWT</span>
+                      <span style={{ color: 'var(--id-text-secondary)', flexShrink: 0 }}>Trial License JWT</span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                         <code
                           style={{
                             fontFamily: 'var(--font-mono)',
-                            color: '#B8FFD0',
+                            color: 'var(--id-mint)',
                             maxWidth: 210,
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
@@ -500,25 +500,25 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       background: 'rgba(0, 61, 35, 0.3)',
                       border: '1px solid rgba(180, 255, 190, 0.16)',
                       fontSize: '0.8rem',
-                      color: '#A5AEA7',
+                      color: 'var(--id-text-secondary)',
                       lineHeight: 1.55
                     }}
                   >
-                    <strong style={{ color: '#F3F3EF' }}>1-Week Usage Permission:</strong> Authorized
+                    <strong style={{ color: 'var(--id-text-primary)' }}>1-Week Usage Permission:</strong> Authorized
                     for 7 days of full commercial usage. To upgrade to the permanent production
                     version, contact{' '}
                     <a
                       href="https://wa.me/919962726106?text=Hi%20Salman,%20I%20have%20tested%20InvoDesk%20POS%20and%20want%20to%20avail%20the%20main%20version"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: '#73FF75', fontWeight: 600 }}
+                      style={{ color: 'var(--id-emerald-highlight)', fontWeight: 600 }}
                     >
                       WhatsApp / Call: +91 9962726106
                     </a>{' '}
                     or{' '}
                     <a
                       href="mailto:salmanulfariss642@gmail.com?subject=InvoDesk%20Main%20Version%20Inquiry"
-                      style={{ color: '#B8FFD0', fontWeight: 600 }}
+                      style={{ color: 'var(--id-mint)', fontWeight: 600 }}
                     >
                       salmanulfariss642@gmail.com
                     </a>
@@ -541,10 +541,10 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 600, color: '#F3F3EF' }}>
+                      <div style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--id-text-primary)' }}>
                         Activate Your 7-Day Free Week Pass
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#A5AEA7', marginTop: 2 }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginTop: 2 }}>
                         Instant tenant, branch &amp; terminal provisioning
                       </div>
                     </div>
@@ -555,7 +555,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                         style={{
                           background: 'rgba(180, 255, 190, 0.08)',
                           border: '1px solid rgba(180, 255, 190, 0.18)',
-                          color: '#B8FFD0',
+                          color: 'var(--id-mint)',
                           borderRadius: 9999,
                           padding: '4px 10px',
                           fontFamily: 'var(--font-mono)',
@@ -615,7 +615,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                         borderRadius: 12,
                         background: 'rgba(184, 255, 208, 0.08)',
                         border: '1px solid #B8FFD0',
-                        color: '#F3F3EF',
+                        color: 'var(--id-text-primary)',
                         fontSize: '0.84rem',
                         display: 'flex',
                         alignItems: 'center',
@@ -633,7 +633,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.66rem',
-                      color: '#73FF75',
+                      color: 'var(--id-emerald-highlight)',
                       letterSpacing: '0.1em',
                       marginBottom: 12
                     }}
@@ -653,7 +653,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-businessName"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Business / Legal Company Name *
                       </label>
@@ -671,7 +671,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-tradeName"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Store / Trade Name (Printed on Bill)
                       </label>
@@ -688,7 +688,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-category"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Retail Vertical
                       </label>
@@ -699,7 +699,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                         onChange={e => setFormData({ ...formData, category: e.target.value })}
                       >
                         {RETAIL_CATEGORIES.map(cat => (
-                          <option key={cat} value={cat} style={{ background: '#07130D', color: '#F3F3EF' }}>
+                          <option key={cat} value={cat} style={{ background: '#07130D', color: 'var(--id-text-primary)' }}>
                             {cat}
                           </option>
                         ))}
@@ -709,7 +709,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-stateCode"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         State / GST Jurisdiction Code *
                       </label>
@@ -723,7 +723,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                           <option
                             key={s.code}
                             value={s.code}
-                            style={{ background: '#07130D', color: '#F3F3EF' }}
+                            style={{ background: '#07130D', color: 'var(--id-text-primary)' }}
                           >
                             {s.name} ({s.code})
                           </option>
@@ -757,7 +757,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.66rem',
-                      color: '#73FF75',
+                      color: 'var(--id-emerald-highlight)',
                       letterSpacing: '0.1em',
                       marginBottom: 12
                     }}
@@ -777,7 +777,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-ownerName"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Owner Full Name *
                       </label>
@@ -795,7 +795,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-email"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Owner Email Address *
                       </label>
@@ -813,7 +813,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-phone"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Phone Number *
                       </label>
@@ -831,7 +831,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                     <div>
                       <label
                         htmlFor="id-password"
-                        style={{ display: 'block', fontSize: '0.78rem', color: '#A5AEA7', marginBottom: 6 }}
+                        style={{ display: 'block', fontSize: '0.78rem', color: 'var(--id-text-secondary)', marginBottom: 6 }}
                       >
                         Master Password *
                       </label>
@@ -872,7 +872,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       marginTop: 12,
                       textAlign: 'center',
                       fontSize: '0.76rem',
-                      color: '#A5AEA7',
+                      color: 'var(--id-text-secondary)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -928,7 +928,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                       padding: '24px 16px',
                       background: 'none',
                       border: 'none',
-                      color: '#F3F3EF',
+                      color: 'var(--id-text-primary)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -942,7 +942,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                         style={{
                           fontFamily: 'var(--font-mono)',
                           fontSize: '0.66rem',
-                          color: '#73FF75',
+                          color: 'var(--id-emerald-highlight)',
                           letterSpacing: '0.08em',
                           minWidth: 118
                         }}
@@ -954,7 +954,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                           fontFamily: 'var(--font-serif)',
                           fontSize: 'clamp(1.35rem, 2.2vw, 1.75rem)',
                           lineHeight: 1.15,
-                          color: '#F3F3EF'
+                          color: 'var(--id-text-primary)'
                         }}
                       >
                         {item.q}
@@ -993,7 +993,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                         marginLeft: 'auto',
                         fontSize: '0.94rem',
                         lineHeight: 1.65,
-                        color: '#A5AEA7'
+                        color: 'var(--id-text-secondary)'
                       }}
                     >
                       <p>{item.a}</p>
@@ -1113,11 +1113,11 @@ export const ConversionFaqFooterSection: React.FC = () => {
                   right: m.right,
                   padding: '6px 14px',
                   borderRadius: 9999,
-                  background: 'rgba(7, 19, 13, 0.85)',
+                  background: 'var(--id-bg-surface)',
                   border: '1px solid rgba(115, 255, 117, 0.3)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.7rem',
-                  color: '#B8FFD0'
+                  color: 'var(--id-mint)'
                 }}
               >
                 {m.label}
@@ -1218,7 +1218,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
           >
             <div style={{ maxWidth: 360 }}>
               <BrandLogo variant="dark" height={38} width={166} isDark={true} />
-              <p style={{ fontSize: '0.84rem', color: '#A5AEA7', lineHeight: 1.6, marginTop: 12 }}>
+              <p style={{ fontSize: '0.84rem', color: 'var(--id-text-secondary)', lineHeight: 1.6, marginTop: 12 }}>
                 Unified GST billing, offline-first SQLite retail POS, multi-branch stock locking, and
                 customer Khata management.
               </p>
@@ -1230,16 +1230,16 @@ export const ConversionFaqFooterSection: React.FC = () => {
                   WORKSPACE
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.85rem' }}>
-                  <a href="#pos-showcase" style={{ color: '#A5AEA7', textDecoration: 'none' }}>
+                  <a href="#pos-showcase" style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}>
                     POS &amp; GST Billing
                   </a>
-                  <a href="#inventory-showcase" style={{ color: '#A5AEA7', textDecoration: 'none' }}>
+                  <a href="#inventory-showcase" style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}>
                     Inventory Catalogue
                   </a>
-                  <a href="#offline-first" style={{ color: '#A5AEA7', textDecoration: 'none' }}>
+                  <a href="#offline-first" style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}>
                     Offline-First SQLite
                   </a>
-                  <Link href="/pos" style={{ color: '#73FF75', textDecoration: 'none', fontWeight: 600 }}>
+                  <Link href="/pos" style={{ color: 'var(--id-emerald-highlight)', textDecoration: 'none', fontWeight: 600 }}>
                     Open Web POS Counter →
                   </Link>
                 </div>
@@ -1253,21 +1253,21 @@ export const ConversionFaqFooterSection: React.FC = () => {
                   <a
                     href="/downloads/invodesk-setup.exe"
                     download="InvoDeskPOS-1.0.0-win-x64.exe"
-                    style={{ color: '#A5AEA7', textDecoration: 'none' }}
+                    style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}
                   >
                     Windows 10/11 (.exe • 100 MB)
                   </a>
                   <a
                     href="/downloads/invodesk-pos.deb"
                     download="InvoDeskPOS-1.0.0-linux-amd64.deb"
-                    style={{ color: '#A5AEA7', textDecoration: 'none' }}
+                    style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}
                   >
                     Linux Debian/Ubuntu (.deb • 86 MB)
                   </a>
                   <a
                     href="/downloads/invodesk-pos.AppImage"
                     download="InvoDeskPOS-1.0.0-linux-x86_64.AppImage"
-                    style={{ color: '#A5AEA7', textDecoration: 'none' }}
+                    style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}
                   >
                     Linux Portable (AppImage • 120 MB)
                   </a>
@@ -1279,16 +1279,16 @@ export const ConversionFaqFooterSection: React.FC = () => {
                   COMMERCIAL LICENSING
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.85rem' }}>
-                  <a href="tel:+919962726106" style={{ color: '#F3F3EF', textDecoration: 'none' }}>
+                  <a href="tel:+919962726106" style={{ color: 'var(--id-text-primary)', textDecoration: 'none' }}>
                     +91 9962726106 (Salmanul Faris)
                   </a>
                   <a
                     href="mailto:salmanulfariss642@gmail.com"
-                    style={{ color: '#73FF75', textDecoration: 'none' }}
+                    style={{ color: 'var(--id-emerald-highlight)', textDecoration: 'none' }}
                   >
                     salmanulfariss642@gmail.com
                   </a>
-                  <a href="#commercial-access" style={{ color: '#A5AEA7', textDecoration: 'none' }}>
+                  <a href="#commercial-access" style={{ color: 'var(--id-text-secondary)', textDecoration: 'none' }}>
                     Claim 7-Day Free Week Pass
                   </a>
                 </div>
@@ -1305,7 +1305,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
               gap: 14,
               fontFamily: 'var(--font-mono)',
               fontSize: '0.72rem',
-              color: '#A5AEA7'
+              color: 'var(--id-text-secondary)'
             }}
           >
             <span>© 2026 INVODESK INC. ALL RIGHTS RESERVED.</span>
@@ -1315,7 +1315,7 @@ export const ConversionFaqFooterSection: React.FC = () => {
                 href="https://salman2610.github.io"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#73FF75', textDecoration: 'none', fontWeight: 600 }}
+                style={{ color: 'var(--id-emerald-highlight)', textDecoration: 'none', fontWeight: 600 }}
               >
                 SALMAN
               </a>{' '}

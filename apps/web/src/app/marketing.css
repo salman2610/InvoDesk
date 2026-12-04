@@ -131,10 +131,12 @@ html {
 .invodesk-marketing-root[data-marketing-theme="light"] footer a {
   color: #126948 !important;
 }
-/* Keep interactive POS Terminal & Particle Printer dark-framed like luxury hardware screens */
-.invodesk-marketing-root[data-marketing-theme="light"] #pos-showcase .id-glass-card,
+/* Keep Particle Printer dark-framed like a 3D hardware theater in both modes */
 .invodesk-marketing-root[data-marketing-theme="light"] #particle-printer {
-  background: #040E09 !important;
+  --id-text-primary: #F5F6F2;
+  --id-text-secondary: #BCC5BE;
+  --id-emerald-highlight: #73FF75;
+  background: #030B07 !important;
   color: #F5F6F2 !important;
 }
 

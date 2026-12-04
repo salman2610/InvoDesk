@@ -644,7 +644,7 @@ export const ParticlePrinterSection: React.FC = () => {
     let A1 = 0,
       A2 = 0,
       A3 = 0,
-      introT = 0,
+      introT = 1,
       energy = 0,
       torn = false,
       isSolid = false;

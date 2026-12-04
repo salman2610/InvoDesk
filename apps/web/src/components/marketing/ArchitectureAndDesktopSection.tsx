@@ -284,7 +284,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                       : passed
                       ? '1px solid rgba(115, 255, 117, 0.22)'
                       : '1px solid rgba(180, 255, 190, 0.09)',
-                    color: '#F3F3EF',
+                    color: 'var(--id-text-primary)',
                     cursor: 'pointer',
                     transition: 'all 0.22s ease'
                   }}
@@ -363,13 +363,13 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '2rem',
-                  color: '#F3F3EF',
+                  color: 'var(--id-text-primary)',
                   marginBottom: 10
                 }}
               >
                 Cloud Multi-Tenant Ledger
               </h3>
-              <p style={{ fontSize: '0.88rem', color: '#A5AEA7', lineHeight: 1.55, marginBottom: 22 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--id-text-secondary)', lineHeight: 1.55, marginBottom: 22 }}>
                 {isOfflineMode
                   ? 'Upstream API is temporarily unreachable. Cross-branch dashboard aggregation pauses cleanly while your local counter continues uninterrupted.'
                   : 'Idempotent /api/sync/push verifies clientTransactionId keys so replayed offline bills never duplicate tax numbers or double-deduct stock.'}
@@ -379,26 +379,26 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                 style={{
                   padding: '16px',
                   borderRadius: 14,
-                  background: 'rgba(3, 11, 7, 0.78)',
+                  background: 'var(--id-bg-surface-deep)',
                   border: '1px solid rgba(180, 255, 190, 0.12)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.74rem',
-                  color: '#B8FFD0',
+                  color: 'var(--id-mint)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 8
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#A5AEA7' }}>ENDPOINT</span>
+                  <span style={{ color: 'var(--id-text-secondary)' }}>ENDPOINT</span>
                   <span>POST /api/sync/push</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#A5AEA7' }}>IDEMPOTENCY GUARD</span>
-                  <span style={{ color: '#73FF75' }}>tenantId_clientTransactionId</span>
+                  <span style={{ color: 'var(--id-text-secondary)' }}>IDEMPOTENCY GUARD</span>
+                  <span style={{ color: 'var(--id-emerald-highlight)' }}>tenantId_clientTransactionId</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#A5AEA7' }}>CLOUD QUEUE STATUS</span>
+                  <span style={{ color: 'var(--id-text-secondary)' }}>CLOUD QUEUE STATUS</span>
                   <span style={{ color: isOfflineMode ? '#A5AEA7' : '#39F500' }}>
                     {isOfflineMode ? 'AWAITING RECONNECT' : '0 PENDING • ALL VERIFIED'}
                   </span>
@@ -451,13 +451,13 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '2rem',
-                  color: '#F3F3EF',
+                  color: 'var(--id-text-primary)',
                   marginBottom: 10
                 }}
               >
                 Embedded SQLite WAL Store
               </h3>
-              <p style={{ fontSize: '0.88rem', color: '#A5AEA7', lineHeight: 1.55, marginBottom: 18 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--id-text-secondary)', lineHeight: 1.55, marginBottom: 18 }}>
                 Cash, static/dynamic UPI QR, and card counter sales continue at full 3-second speed,
                 writing provisional invoices to disk (`chmod 0600`) up to 5,000 offline bills.
               </p>
@@ -470,7 +470,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                     style={{
                       padding: '9px 12px',
                       borderRadius: 10,
-                      background: 'rgba(3, 11, 7, 0.82)',
+                      background: 'var(--id-bg-surface-deep)',
                       border: '1px solid rgba(180, 255, 190, 0.14)',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -479,7 +479,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                       fontSize: '0.73rem'
                     }}
                   >
-                    <span style={{ color: '#F3F3EF' }}>{bill}</span>
+                    <span style={{ color: 'var(--id-text-primary)' }}>{bill}</span>
                     <span
                       style={{
                         color: currentOffline.state === 'ONLINE' ? '#39F500' : '#B8FFD0',
@@ -509,7 +509,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
             <div className="id-eyebrow" style={{ justifyContent: 'center', marginBottom: 10 }}>
               VERIFIED RELEASE ENGINEERING TELEMETRY
             </div>
-            <p style={{ fontSize: '0.85rem', color: '#A5AEA7' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--id-text-secondary)' }}>
               All figures below reflect verified repository test suites, certified desktop builds, and
               hardware validation benchmarks — never synthetic customer claims.
             </p>
@@ -568,16 +568,16 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                       fontFamily: 'var(--font-serif)',
                       fontSize: '2.8rem',
                       lineHeight: 0.95,
-                      color: '#F3F3EF',
+                      color: 'var(--id-text-primary)',
                       marginBottom: 6
                     }}
                   >
                     {item.metric}
                   </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#73FF75', marginBottom: 3 }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--id-emerald-highlight)', marginBottom: 3 }}>
                     {item.label}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#A5AEA7', lineHeight: 1.4 }}>{item.sub}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--id-text-secondary)', lineHeight: 1.4 }}>{item.sub}</div>
                 </div>
               ))}
             </div>
@@ -622,7 +622,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                   marginTop: 10,
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.72rem',
-                  color: '#73FF75'
+                  color: 'var(--id-emerald-highlight)'
                 }}
               >
                 DETECTED ENVIRONMENT: {detectedOS === 'linux' ? 'LINUX x86_64' : 'WINDOWS 10/11 x64'}
@@ -686,21 +686,21 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                   )}
                 </div>
 
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: '#F3F3EF' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: 'var(--id-text-primary)' }}>
                   Windows 10 / 11
                 </h3>
                 <div
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.74rem',
-                    color: '#73FF75',
+                    color: 'var(--id-emerald-highlight)',
                     marginTop: 4,
                     marginBottom: 14
                   }}
                 >
                   64-bit Executable (.exe) • 100 MB Verified
                 </div>
-                <p style={{ fontSize: '0.86rem', color: '#A5AEA7', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.86rem', color: 'var(--id-text-secondary)', lineHeight: 1.55 }}>
                   Standalone Windows x64 counter client with isolated `%APPDATA%` SQLite storage,
                   USB HID barcode listener, and ESC/POS receipt spooling.
                 </p>
@@ -724,7 +724,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                     textAlign: 'center',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
-                    color: '#A5AEA7'
+                    color: 'var(--id-text-secondary)'
                   }}
                 >
                   SHA-256: eb05074f...aa2f75 • No .NET Required
@@ -759,7 +759,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#73FF75'
+                      color: 'var(--id-emerald-highlight)'
                     }}
                   >
                     <Terminal size={22} />
@@ -781,21 +781,21 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                   )}
                 </div>
 
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: '#F3F3EF' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: 'var(--id-text-primary)' }}>
                   Linux Debian / Ubuntu
                 </h3>
                 <div
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.74rem',
-                    color: '#73FF75',
+                    color: 'var(--id-emerald-highlight)',
                     marginTop: 4,
                     marginBottom: 14
                   }}
                 >
                   Debian Package (.deb) • 86 MB Verified
                 </div>
-                <p style={{ fontSize: '0.86rem', color: '#A5AEA7', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.86rem', color: 'var(--id-text-secondary)', lineHeight: 1.55 }}>
                   Native package for Ubuntu 20.04+, Debian 11+, and Linux Mint with desktop launcher,
                   SUID sandbox setup, and `/dev/usb/lp0` raw printer access.
                 </p>
@@ -819,7 +819,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                     textAlign: 'center',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
-                    color: '#A5AEA7'
+                    color: 'var(--id-text-secondary)'
                   }}
                 >
                   Install: sudo dpkg -i InvoDeskPOS-*.deb
@@ -854,31 +854,31 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#B8FFD0'
+                      color: 'var(--id-mint)'
                     }}
                   >
                     <Layers size={22} />
                   </div>
-                  <span className="id-mono-tag" style={{ fontSize: '0.64rem', color: '#A5AEA7' }}>
+                  <span className="id-mono-tag" style={{ fontSize: '0.64rem', color: 'var(--id-text-secondary)' }}>
                     PORTABLE x86_64
                   </span>
                 </div>
 
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: '#F3F3EF' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', color: 'var(--id-text-primary)' }}>
                   Linux Universal
                 </h3>
                 <div
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.74rem',
-                    color: '#73FF75',
+                    color: 'var(--id-emerald-highlight)',
                     marginTop: 4,
                     marginBottom: 14
                   }}
                 >
                   Portable AppImage • 120 MB Verified
                 </div>
-                <p style={{ fontSize: '0.86rem', color: '#A5AEA7', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.86rem', color: 'var(--id-text-secondary)', lineHeight: 1.55 }}>
                   Zero-installation portable binary for Fedora, Arch, RHEL, and any 64-bit Linux counter
                   system. Mark executable and run directly.
                 </p>
@@ -902,7 +902,7 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
                     textAlign: 'center',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
-                    color: '#A5AEA7'
+                    color: 'var(--id-text-secondary)'
                   }}
                 >
                   Run: chmod +x invodesk-pos.AppImage

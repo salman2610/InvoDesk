@@ -337,7 +337,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                   <BrandLogo variant="mark" height={24} width={24} isDark={true} />
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#F3F3EF' }}>POS</span>
+                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--id-text-primary)' }}>POS</span>
                 </div>
 
                 <div style={{ margin: '28px 0' }}>
@@ -345,7 +345,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.68rem',
-                      color: '#73FF75',
+                      color: 'var(--id-emerald-highlight)',
                       letterSpacing: '0.08em',
                       marginBottom: 6
                     }}
@@ -357,7 +357,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                       fontSize: '2.15rem',
                       fontWeight: 700,
                       letterSpacing: '-0.03em',
-                      color: '#F3F3EF'
+                      color: 'var(--id-text-primary)'
                     }}
                   >
                     ₹{deckTotal.toLocaleString('en-IN')}.00
@@ -404,11 +404,11 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     marginBottom: 16,
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.7rem',
-                    color: '#A5AEA7'
+                    color: 'var(--id-text-secondary)'
                   }}
                 >
                   <span>COUNTER BILL #0378</span>
-                  <span style={{ color: '#73FF75' }}>LIVE</span>
+                  <span style={{ color: 'var(--id-emerald-highlight)' }}>LIVE</span>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -427,14 +427,14 @@ export const WorkspaceAndPosSection: React.FC = () => {
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#F3F3EF' }}>
+                        <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--id-text-primary)' }}>
                           {it.name}
                         </div>
                         <div
                           style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: '0.72rem',
-                            color: '#A5AEA7'
+                            color: 'var(--id-text-secondary)'
                           }}
                         >
                           ₹{it.price}.00
@@ -465,7 +465,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#A5AEA7',
+                            color: 'var(--id-text-secondary)',
                             cursor: 'pointer',
                             fontSize: '0.85rem',
                             padding: '0 3px'
@@ -477,7 +477,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: '0.76rem',
-                            color: '#F3F3EF',
+                            color: 'var(--id-text-primary)',
                             minWidth: 12,
                             textAlign: 'center'
                           }}
@@ -497,7 +497,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#73FF75',
+                            color: 'var(--id-emerald-highlight)',
                             cursor: 'pointer',
                             fontSize: '0.85rem',
                             padding: '0 3px'
@@ -562,10 +562,10 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: '#F3F3EF', marginBottom: 4 }}>
+                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
                       POS &amp; Billing
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#A5AEA7', lineHeight: 1.45 }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
                       Fast, GST-ready billing with Cash, NPCI UPI QR, Card &amp; Khata credit.
                     </div>
                   </div>
@@ -578,7 +578,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     textDecoration: 'none',
                     padding: '22px',
                     borderRadius: 20,
-                    background: 'rgba(7, 19, 13, 0.72)',
+                    background: 'var(--id-bg-surface)',
                     border: '1px solid rgba(180, 255, 190, 0.16)',
                     display: 'flex',
                     flexDirection: 'column',
@@ -603,10 +603,10 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: '#F3F3EF', marginBottom: 4 }}>
+                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
                       Inventory
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#A5AEA7', lineHeight: 1.45 }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
                       Track products, stock and movements.
                     </div>
                   </div>
@@ -636,17 +636,17 @@ export const WorkspaceAndPosSection: React.FC = () => {
                         padding: '2px 7px',
                         borderRadius: 4,
                         background: 'rgba(184, 255, 208, 0.1)',
-                        color: '#B8FFD0'
+                        color: 'var(--id-mint)'
                       }}
                     >
                       A4 + 80MM
                     </span>
                   </div>
                   <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: '#F3F3EF', marginBottom: 4 }}>
+                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
                       Invoicing
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#A5AEA7', lineHeight: 1.45 }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
                       Create and manage GST tax invoices &amp; WhatsApp bills.
                     </div>
                   </div>
@@ -685,10 +685,10 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: '#F3F3EF', marginBottom: 4 }}>
+                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
                       Analytics
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#A5AEA7', lineHeight: 1.45 }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
                       Understand business performance.
                     </div>
                   </div>
@@ -740,14 +740,14 @@ export const WorkspaceAndPosSection: React.FC = () => {
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '1.55rem',
-                  color: '#F3F3EF',
+                  color: 'var(--id-text-primary)',
                   marginBottom: 8
                 }}
               >
                 Don&apos;t just take our word for it.{' '}
                 <span className="id-serif-mint">Try InvoDesk.</span>
               </div>
-              <p style={{ fontSize: '0.9rem', color: '#A5AEA7', lineHeight: 1.55, marginBottom: 16 }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--id-text-secondary)', lineHeight: 1.55, marginBottom: 16 }}>
                 Search or scan real SKUs below to test live GST computation, Cash / UPI / Card / Khata
                 settlement, and 80mm ESC/POS thermal receipt generation — or open the full Web POS.
               </p>
@@ -770,7 +770,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                 borderRadius: 12,
                 background: 'rgba(57, 245, 0, 0.16)',
                 border: '1px solid #39F500',
-                color: '#B8FFD0',
+                color: 'var(--id-mint)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.78rem',
                 display: 'inline-flex',
@@ -810,13 +810,13 @@ export const WorkspaceAndPosSection: React.FC = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <BrandLogo variant="mark" height={26} width={26} isDark={true} />
-                <span style={{ fontWeight: 700, fontSize: '0.96rem', color: '#F3F3EF' }}>
-                  Invo<span style={{ color: '#73FF75' }}>Desk</span>{' '}
+                <span style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--id-text-primary)' }}>
+                  Invo<span style={{ color: 'var(--id-emerald-highlight)' }}>Desk</span>{' '}
                   <span
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.72rem',
-                      color: '#A5AEA7',
+                      color: 'var(--id-text-secondary)',
                       fontWeight: 400,
                       marginLeft: 6
                     }}
@@ -835,7 +835,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     border: '1px solid rgba(57, 245, 0, 0.3)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
-                    color: '#73FF75'
+                    color: 'var(--id-emerald-highlight)'
                   }}
                 >
                   <Wifi size={11} />
@@ -864,11 +864,11 @@ export const WorkspaceAndPosSection: React.FC = () => {
                   aria-label="Search POS products"
                   style={{
                     width: '100%',
-                    background: 'rgba(7, 19, 13, 0.9)',
+                    background: 'var(--id-bg-surface)',
                     border: '1px solid rgba(180, 255, 190, 0.16)',
                     borderRadius: 9999,
                     padding: '8px 14px 8px 36px',
-                    color: '#F3F3EF',
+                    color: 'var(--id-text-primary)',
                     fontSize: '0.82rem',
                     outline: 'none'
                   }}
@@ -885,7 +885,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     borderRadius: 9999,
                     background: isInterState ? 'rgba(115, 255, 117, 0.18)' : 'rgba(0, 61, 35, 0.55)',
                     border: '1px solid rgba(115, 255, 117, 0.38)',
-                    color: '#B8FFD0',
+                    color: 'var(--id-mint)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.72rem',
                     cursor: 'pointer',
@@ -945,10 +945,10 @@ export const WorkspaceAndPosSection: React.FC = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <Barcode size={22} color="#39F500" />
                     <div>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#F3F3EF' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--id-text-primary)' }}>
                         USB HID Barcode Wedge Simulator
                       </div>
-                      <div style={{ fontSize: '0.73rem', color: '#A5AEA7' }}>
+                      <div style={{ fontSize: '0.73rem', color: 'var(--id-text-secondary)' }}>
                         Click any product tile below to trigger instant barcode scan into bill
                       </div>
                     </div>
@@ -983,7 +983,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           border: inCart
                             ? '1px solid rgba(115, 255, 117, 0.45)'
                             : '1px solid rgba(180, 255, 190, 0.12)',
-                          color: '#F3F3EF',
+                          color: 'var(--id-text-primary)',
                           cursor: 'pointer',
                           transition: 'all 0.2s ease',
                           display: 'flex',
@@ -997,7 +997,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                             style={{
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.64rem',
-                              color: '#A5AEA7'
+                              color: 'var(--id-text-secondary)'
                             }}
                           >
                             GST {prod.gst}%
@@ -1027,7 +1027,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                             style={{
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.66rem',
-                              color: '#A5AEA7',
+                              color: 'var(--id-text-secondary)',
                               marginTop: 3
                             }}
                           >
@@ -1044,13 +1044,13 @@ export const WorkspaceAndPosSection: React.FC = () => {
                             borderTop: '1px solid rgba(180, 255, 190, 0.08)'
                           }}
                         >
-                          <span style={{ fontSize: '0.96rem', fontWeight: 700, color: '#73FF75' }}>
+                          <span style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--id-emerald-highlight)' }}>
                             ₹{prod.price.toLocaleString('en-IN')}
                           </span>
                           <span
                             style={{
                               fontSize: '0.72rem',
-                              color: '#B8FFD0',
+                              color: 'var(--id-mint)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: 3
@@ -1069,7 +1069,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
               <div
                 style={{
                   padding: '24px',
-                  background: 'rgba(3, 11, 7, 0.85)',
+                  background: 'var(--id-bg-surface-deep)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -1094,7 +1094,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#A5AEA7',
+                          color: 'var(--id-text-secondary)',
                           fontFamily: 'var(--font-mono)',
                           fontSize: '0.68rem',
                           cursor: 'pointer'
@@ -1122,7 +1122,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           textAlign: 'center',
                           borderRadius: 14,
                           border: '1px dashed rgba(180, 255, 190, 0.16)',
-                          color: '#A5AEA7',
+                          color: 'var(--id-text-secondary)',
                           fontSize: '0.84rem'
                         }}
                       >
@@ -1139,7 +1139,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                             gap: 10,
                             padding: '10px 12px',
                             borderRadius: 12,
-                            background: 'rgba(7, 19, 13, 0.9)',
+                            background: 'var(--id-bg-surface)',
                             border: '1px solid rgba(180, 255, 190, 0.1)'
                           }}
                         >
@@ -1148,7 +1148,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                               style={{
                                 fontSize: '0.84rem',
                                 fontWeight: 600,
-                                color: '#F3F3EF',
+                                color: 'var(--id-text-primary)',
                                 whiteSpace: 'nowrap',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
@@ -1160,7 +1160,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                               style={{
                                 fontFamily: 'var(--font-mono)',
                                 fontSize: '0.68rem',
-                                color: '#A5AEA7'
+                                color: 'var(--id-text-secondary)'
                               }}
                             >
                               ₹{item.price} • GST {item.gst}% • HSN {item.hsn}
@@ -1186,7 +1186,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                                 style={{
                                   background: 'none',
                                   border: 'none',
-                                  color: '#F3F3EF',
+                                  color: 'var(--id-text-primary)',
                                   cursor: 'pointer',
                                   display: 'flex'
                                 }}
@@ -1210,7 +1210,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                                 style={{
                                   background: 'none',
                                   border: 'none',
-                                  color: '#73FF75',
+                                  color: 'var(--id-emerald-highlight)',
                                   cursor: 'pointer',
                                   display: 'flex'
                                 }}
@@ -1224,7 +1224,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                                 fontFamily: 'var(--font-mono)',
                                 fontSize: '0.86rem',
                                 fontWeight: 600,
-                                color: '#73FF75',
+                                color: 'var(--id-emerald-highlight)',
                                 minWidth: 64,
                                 textAlign: 'right'
                               }}
@@ -1249,22 +1249,22 @@ export const WorkspaceAndPosSection: React.FC = () => {
                   }}
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: '0.82rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#A5AEA7' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--id-text-secondary)' }}>
                       <span>Taxable Subtotal</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', color: '#F3F3EF' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--id-text-primary)' }}>
                         ₹{previewTotals.subTotal.toLocaleString('en-IN')}
                       </span>
                     </div>
 
                     {!isInterState ? (
                       <>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#A5AEA7' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--id-text-secondary)' }}>
                           <span>CGST (Central Share)</span>
                           <span style={{ fontFamily: 'var(--font-mono)' }}>
                             +₹{previewTotals.cgst.toLocaleString('en-IN')}
                           </span>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#A5AEA7' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--id-text-secondary)' }}>
                           <span>SGST (State Share)</span>
                           <span style={{ fontFamily: 'var(--font-mono)' }}>
                             +₹{previewTotals.sgst.toLocaleString('en-IN')}
@@ -1272,7 +1272,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                         </div>
                       </>
                     ) : (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#B8FFD0' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--id-mint)' }}>
                         <span>IGST (Integrated 100%)</span>
                         <span style={{ fontFamily: 'var(--font-mono)' }}>
                           +₹{previewTotals.igst.toLocaleString('en-IN')}
@@ -1280,7 +1280,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                       </div>
                     )}
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#A5AEA7' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--id-text-secondary)' }}>
                       <span>Rupee Round-Off</span>
                       <span style={{ fontFamily: 'var(--font-mono)' }}>
                         {previewTotals.roundOff >= 0
@@ -1299,7 +1299,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                         borderTop: '1px solid rgba(180, 255, 190, 0.14)'
                       }}
                     >
-                      <span style={{ fontSize: '0.96rem', fontWeight: 600, color: '#F3F3EF' }}>Grand Total</span>
+                      <span style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--id-text-primary)' }}>Grand Total</span>
                       <span
                         style={{
                           fontFamily: 'var(--font-serif)',
@@ -1319,7 +1319,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.66rem',
-                        color: '#A5AEA7',
+                        color: 'var(--id-text-secondary)',
                         letterSpacing: '0.08em',
                         marginBottom: 8
                       }}
@@ -1390,10 +1390,10 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           style={{ borderRadius: 8, flexShrink: 0 }}
                         />
                         <div style={{ fontSize: '0.75rem', lineHeight: 1.4 }}>
-                          <div style={{ fontWeight: 600, color: '#F3F3EF' }}>
+                          <div style={{ fontWeight: 600, color: 'var(--id-text-primary)' }}>
                             Dynamic NPCI UPI QR • ₹{previewTotals.grandTotal.toLocaleString('en-IN')}
                           </div>
-                          <div style={{ color: '#A5AEA7', fontFamily: 'var(--font-mono)', fontSize: '0.66rem' }}>
+                          <div style={{ color: 'var(--id-text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.66rem' }}>
                             upi://pay?pa=apexsupermart@upi&amp;am={previewTotals.grandTotal}
                           </div>
                         </div>
@@ -1416,14 +1416,14 @@ export const WorkspaceAndPosSection: React.FC = () => {
                         }}
                       >
                         <div>
-                          <div style={{ fontWeight: 600, color: '#F3F3EF' }}>
+                          <div style={{ fontWeight: 600, color: 'var(--id-text-primary)' }}>
                             Khata Party: Sharma Infotech
                           </div>
-                          <div style={{ color: '#A5AEA7', fontFamily: 'var(--font-mono)', fontSize: '0.66rem' }}>
+                          <div style={{ color: 'var(--id-text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.66rem' }}>
                             Limit: ₹1,50,000 • Prior Due: ₹24,500
                           </div>
                         </div>
-                        <span style={{ fontFamily: 'var(--font-mono)', color: '#73FF75', fontWeight: 600 }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--id-emerald-highlight)', fontWeight: 600 }}>
                           New: ₹{(24500 + previewTotals.grandTotal).toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -1556,7 +1556,7 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     <CheckCircle2 size={16} />
                     <span>ESC/POS 48-COL STREAM READY</span>
                   </div>
-                  <p style={{ fontSize: '0.86rem', color: '#A5AEA7', lineHeight: 1.55, marginBottom: 14 }}>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--id-text-secondary)', lineHeight: 1.55, marginBottom: 14 }}>
                     In production, this receipt streams directly over USB or TCP 9100 to 80mm/58mm thermal
                     printers while decrementing branch stock and recording an immutable audit entry.
                   </p>
