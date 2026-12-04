@@ -15,6 +15,7 @@ import { InventoryInvoiceAnalyticsSection } from '@/components/marketing/Invento
 import { ArchitectureAndDesktopSection } from '@/components/marketing/ArchitectureAndDesktopSection';
 import { ConversionFaqFooterSection } from '@/components/marketing/ConversionFaqFooterSection';
 import { SectionThreadConnector } from '@/components/marketing/SectionThreadConnector';
+import { ParticlePrinterSection } from '@/components/marketing/ParticlePrinterSection';
 
 const InvoiceWebGLStage = dynamic(
   () => import('@/components/marketing/InvoiceWebGLStage').then(mod => mod.InvoiceWebGLStage),
@@ -294,6 +295,11 @@ export default function InvoDeskAdvertisingExperience() {
 
         {/* 07. Complete Workspace, 08 & 17. Prominent Live POS & GST Checkout Experience */}
         <WorkspaceAndPosSection />
+
+        <SectionThreadConnector fromLabel="Thermal Print" toLabel="Particle Engine" code="t1b" />
+
+        {/* Interactive 3D Particle Thermal Printer -> Receipt Feed -> Tear -> InvoDesk Logo Morph */}
+        <ParticlePrinterSection />
 
         <SectionThreadConnector fromLabel="Counter Bill" toLabel="Stock & Tax Ledger" code="t2" />
 

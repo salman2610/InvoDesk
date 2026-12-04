@@ -231,7 +231,21 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
           >
             {/* Left Column: Editorial Headline & Primary Conversion Controls */}
             <div style={{ position: 'relative', zIndex: 4 }}>
-              <div className="id-eyebrow hero-stagger" style={{ marginBottom: 26 }}>
+              <div
+                className="hero-stagger"
+                style={{
+                  display: 'inline-block',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  fontWeight: 500,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: '#BCC5BE',
+                  paddingBottom: 10,
+                  borderBottom: '1.5px solid #39F500',
+                  marginBottom: 26
+                }}
+              >
                 BUSINESS OPERATIONS PLATFORM
               </div>
 
@@ -317,30 +331,37 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 </button>
               </div>
 
-              {/* Left-Anchored Verified Capability Strip (fills lower-left void cleanly) */}
+              {/* Left-Anchored Verified Capability Strip (Exact Reference Styling) */}
               <div
                 className="hero-stagger"
                 style={{
                   marginTop: 52,
-                  maxWidth: 520,
+                  maxWidth: 540,
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  gap: 14,
                   paddingTop: 22,
-                  borderTop: '1px solid rgba(180, 255, 190, 0.14)'
+                  borderTop: '1.5px solid rgba(57, 245, 0, 0.55)'
                 }}
               >
                 {[
-                  { val: '3-Sec', label: 'Counter Checkout' },
-                  { val: 'SQLite WAL', label: 'Offline Billing' },
-                  { val: 'GSTR-1', label: 'Multi-Slab GST' }
-                ].map(item => (
-                  <div key={item.val}>
+                  { val: '3-SEC', label: 'COUNTER CHECKOUT' },
+                  { val: 'SQLITE WAL', label: 'OFFLINE BILLING' },
+                  { val: 'GSTR-1', label: 'MULTI-SLAB GST' }
+                ].map((item, idx) => (
+                  <div
+                    key={item.val}
+                    style={{
+                      paddingLeft: idx === 0 ? 0 : 20,
+                      paddingRight: idx === 2 ? 0 : 16,
+                      borderRight: idx < 2 ? '1px solid rgba(180, 255, 190, 0.16)' : 'none'
+                    }}
+                  >
                     <div
                       style={{
                         fontFamily: 'var(--font-serif)',
-                        fontSize: '1.35rem',
+                        fontSize: '1.42rem',
                         color: '#F5F6F2',
+                        letterSpacing: '0.02em',
                         lineHeight: 1.1
                       }}
                     >
@@ -349,11 +370,11 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                     <div
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.68rem',
-                        color: '#73FF75',
-                        letterSpacing: '0.06em',
+                        fontSize: '0.66rem',
+                        color: '#BCC5BE',
+                        letterSpacing: '0.08em',
                         textTransform: 'uppercase',
-                        marginTop: 4
+                        marginTop: 6
                       }}
                     >
                       {item.label}

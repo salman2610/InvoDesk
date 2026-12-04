@@ -116,11 +116,14 @@ html {
 }
 
 @keyframes idClarityKinetic {
-  0%, 100% {
+
+  0%,
+  100% {
     letter-spacing: -0.025em;
     text-shadow: 0 0 28px rgba(57, 245, 0, 0.24);
     transform: translate3d(0, 0, 0) skewX(0deg);
   }
+
   50% {
     letter-spacing: 0.005em;
     text-shadow: 0 0 46px rgba(57, 245, 0, 0.45), 0 0 14px rgba(184, 255, 208, 0.35);
@@ -368,23 +371,18 @@ html {
   transform-origin: left;
 }
 
-/* Editorial Right Scroll Spy Rail (from Reference Image, frosted for 100% contrast over paper) */
+/* Editorial Right Scroll Spy Rail (Clean Reference Style with Vertical Hairline) */
 .id-scroll-rail {
   position: fixed;
-  right: clamp(14px, 2vw, 32px);
+  right: clamp(16px, 2.2vw, 36px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(3, 11, 7, 0.78);
-  border: 1px solid rgba(180, 255, 190, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  gap: 18px;
+  padding: 12px 14px;
+  border-left: 1px solid rgba(180, 255, 190, 0.14);
 }
 
 .id-rail-item {

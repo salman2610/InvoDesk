@@ -327,7 +327,7 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => 
         </div>
       )}
 
-      {/* Editorial Right Scroll Rail (Direct from Visual Reference) */}
+      {/* Editorial Right Scroll Rail (Clean Reference Style with Green Active Underline) */}
       <aside className="id-scroll-rail" aria-label="Section Progress">
         {RAIL_ITEMS.map(item => {
           const isActive = activeSection === item.id;
@@ -336,13 +336,33 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => 
               key={item.id}
               href={`#${item.id}`}
               className={`id-rail-item ${isActive ? 'is-active' : ''}`}
+              style={{
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                gap: 3
+              }}
             >
-              {isActive ? (
-                <span className="id-rail-dash" />
-              ) : (
-                <span className="id-rail-num">{item.num}</span>
+              <span
+                className="id-rail-num"
+                style={{
+                  color: isActive ? '#39F500' : 'rgba(188, 197, 190, 0.45)',
+                  fontWeight: isActive ? 600 : 400
+                }}
+              >
+                {item.num}
+              </span>
+              <span style={{ fontSize: '0.78rem' }}>{item.label}</span>
+              {isActive && (
+                <span
+                  style={{
+                    width: 24,
+                    height: 2,
+                    background: '#39F500',
+                    boxShadow: '0 0 8px rgba(57, 245, 0, 0.8)',
+                    marginTop: 2
+                  }}
+                />
               )}
-              <span>{item.label}</span>
             </a>
           );
         })}
