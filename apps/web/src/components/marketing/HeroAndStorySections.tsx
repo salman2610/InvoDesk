@@ -606,8 +606,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
       </section>
 
       {/* =====================================================================
-          06. THE PROBLEM — SCROLL-DRIVEN STORYTELLING CONVERGENCE
-          "Too many tools. Too much friction." -> "One workspace. Everything connected."
+          06. COMPACT PROBLEM -> CONNECTED WORKSPACE TRANSITION
           ===================================================================== */}
       <section
         id="problem-story"
@@ -615,300 +614,66 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
         style={{
           position: 'relative',
           zIndex: 3,
-          minHeight: '155vh',
-          padding: 'clamp(90px, 12vw, 150px) 0'
+          padding: 'clamp(52px, 6vw, 80px) 0'
         }}
       >
-        <div
-          style={{
-            position: 'sticky',
-            top: '11vh',
-            minHeight: '78vh',
-            display: 'flex',
-            alignItems: 'center'
-          }}
-        >
-          <div className="id-container" style={{ width: '100%' }}>
-            {/* Top Dynamic Narrative Header */}
-            <div style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto 36px', position: 'relative' }}>
-              <div className="id-eyebrow" style={{ justifyContent: 'center', marginBottom: 18 }}>
-                {convergence < 0.55 ? 'THE OPERATIONAL REALITY' : 'THE INVODESK CONVERGENCE'}
+        <div className="id-container">
+          <div
+            className="id-glass-card"
+            style={{
+              padding: 'clamp(28px, 4vw, 44px)',
+              borderRadius: 24,
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: 32,
+              alignItems: 'center'
+            }}
+          >
+            <div>
+              <div className="id-eyebrow" style={{ marginBottom: 14 }}>
+                ONE CONNECTED WORKSPACE
               </div>
-
-              {convergence < 0.55 ? (
-                <h2 className="id-headline-xl" style={{ transition: 'opacity 0.3s ease' }}>
-                  Too many tools.
-                  <br />
-                  Too much <span className="id-serif-accent">friction.</span>
-                </h2>
-              ) : (
-                <h2 className="id-headline-xl" style={{ transition: 'opacity 0.3s ease' }}>
-                  One workspace.
-                  <br />
-                  Everything <span className="id-serif-accent">connected.</span>
-                </h2>
-              )}
-
-              <p
-                className="id-body-lead"
-                style={{
-                  maxWidth: 590,
-                  margin: '18px auto 0'
-                }}
-              >
-                {convergence < 0.55
-                  ? 'When billing registers, stock spreadsheets, paper Khatas, and tax filings live apart, every busy hour creates blind spots.'
-                  : 'Every counter scan immediately deducts branch stock, computes HSN GST, updates customer Khata balances, and logs to your cloud dashboard.'}
+              <h2 className="id-headline-lg" style={{ marginBottom: 14 }}>
+                Too many tools.
+                <br />
+                One <span className="id-serif-accent">solution.</span>
+              </h2>
+              <p className="id-body-lead" style={{ fontSize: '0.94rem' }}>
+                Replace disconnected billing registers, stock sheets, paper Khatas, and manual tax
+                filings with one unified ledger.
               </p>
             </div>
 
-            {/* Interactive Scroll-Converging Visual Stage */}
-            <div
-              style={{
-                position: 'relative',
-                height: 'clamp(360px, 48vh, 470px)',
-                maxWidth: 980,
-                margin: '0 auto',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
-            >
-              {/* SVG Conduit Lines Drawing Inward as User Scrolls */}
-              <svg
-                viewBox="-450 -260 900 520"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  pointerEvents: 'none',
-                  overflow: 'visible'
-                }}
-                aria-hidden="true"
-              >
-                {FRICTION_FRAGMENTS.map(frag => {
-                  const curX = frag.x * (1 - convergence * 0.72);
-                  const curY = frag.y * (1 - convergence * 0.72);
-                  return (
-                    <g key={frag.id}>
-                      <path
-                        d={`M ${curX} ${curY} Q ${curX * 0.35} ${curY * 0.85} 0 0`}
-                        fill="none"
-                        stroke="#39F500"
-                        strokeWidth={1 + convergence * 1.2}
-                        strokeOpacity={0.08 + convergence * 0.55}
-                        strokeDasharray={convergence > 0.6 ? 'none' : '5 6'}
-                      />
-                    </g>
-                  );
-                })}
-                <circle
-                  cx="0"
-                  cy="0"
-                  r={58 + convergence * 44}
-                  fill="none"
-                  stroke="#73FF75"
-                  strokeOpacity={0.14 + convergence * 0.35}
-                  strokeWidth="1.2"
-                />
-              </svg>
-
-              {/* Disconnected Process Fragments that Converge into Connected Modules */}
-              {FRICTION_FRAGMENTS.map((frag, idx) => {
-                const factor = (1 - convergence * 0.74) * spreadScale;
-                const tx = frag.x * factor;
-                const ty = frag.y * factor;
-                const rot = frag.rot * (1 - convergence);
-                const isResolved = convergence >= 0.55;
-
-                return (
-                  <div
-                    key={frag.id}
-                    className="id-hide-mobile"
-                    style={{
-                      position: 'absolute',
-                      transform: `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`,
-                      padding: '11px 16px',
-                      borderRadius: 14,
-                      background: isResolved
-                        ? 'rgba(0, 61, 35, 0.75)'
-                        : 'rgba(7, 19, 13, 0.86)',
-                      border: isResolved
-                        ? '1px solid rgba(115, 255, 117, 0.45)'
-                        : '1px solid rgba(180, 255, 190, 0.14)',
-                      boxShadow: isResolved
-                        ? '0 10px 30px rgba(57, 245, 0, 0.16)'
-                        : '0 14px 32px rgba(0, 0, 0, 0.55)',
-                      backdropFilter: 'blur(14px)',
-                      transition: 'background 0.3s ease, border-color 0.3s ease',
-                      zIndex: 2 + idx
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.63rem',
-                        color: isResolved ? '#73FF75' : '#A5AEA7',
-                        letterSpacing: '0.08em',
-                        marginBottom: 3
-                      }}
-                    >
-                      {isResolved ? 'CONNECTED // SYNCED' : frag.code}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: '0.86rem',
-                        fontWeight: 500,
-                        color: '#F3F3EF',
-                        textDecoration: isResolved ? 'none' : 'none',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 7
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: '50%',
-                          background: isResolved ? '#39F500' : 'rgba(165, 174, 167, 0.5)'
-                        }}
-                      />
-                      <span>{frag.title}</span>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {/* Mobile Animated Vertical Convergence Stack */}
-              <div
-                style={{
-                  display: 'none',
-                  width: '100%',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: `${Math.max(4, Math.round(12 - convergence * 8))}px`,
-                  marginBottom: 14
-                }}
-                className="id-mobile-fragments"
-              >
-                {FRICTION_FRAGMENTS.map((frag, mIdx) => {
-                  const isSynced = convergence >= 0.12 * (mIdx + 1);
-                  return (
-                    <div
-                      key={frag.id}
-                      style={{
-                        width: '100%',
-                        maxWidth: 330,
-                        padding: '8px 14px',
-                        borderRadius: 12,
-                        fontSize: '0.8rem',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        background: isSynced ? 'rgba(0, 61, 35, 0.72)' : 'rgba(7, 19, 13, 0.88)',
-                        border: isSynced
-                          ? '1px solid rgba(115, 255, 117, 0.42)'
-                          : '1px solid rgba(180, 255, 190, 0.14)',
-                        color: '#F3F3EF',
-                        transform: `scale(${isSynced ? 0.98 : 1})`,
-                        transition: 'all 0.25s ease'
-                      }}
-                    >
-                      <span>{frag.title}</span>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.62rem',
-                          color: isSynced ? '#39F500' : '#A5AEA7'
-                        }}
-                      >
-                        {isSynced ? 'SYNCED ✓' : frag.code}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Central InvoDesk Connected Operating Hub */}
-              <div
-                style={{
-                  position: 'relative',
-                  zIndex: 12,
-                  width: 148,
-                  height: 148,
-                  borderRadius: 34,
-                  background:
-                    'linear-gradient(145deg, rgba(16, 58, 36, 0.92) 0%, rgba(4, 16, 10, 0.96) 100%)',
-                  border: `1.5px solid rgba(115, 255, 117, ${0.28 + convergence * 0.55})`,
-                  boxShadow: `0 0 ${28 + convergence * 55}px rgba(57, 245, 0, ${0.14 + convergence * 0.28}), inset 0 1px 0 rgba(184, 255, 208, 0.35)`,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 8,
-                  transform: `scale(${0.92 + convergence * 0.16})`
-                }}
-              >
-                <BrandLogo variant="mark" height={58} width={58} isDark={true} />
-                <span
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {FRICTION_FRAGMENTS.map(frag => (
+                <div
+                  key={frag.id}
                   style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.64rem',
-                    letterSpacing: '0.1em',
-                    color: '#B8FFD0'
+                    padding: '10px 14px',
+                    borderRadius: 12,
+                    background: 'rgba(0, 61, 35, 0.42)',
+                    border: '1px solid rgba(115, 255, 117, 0.24)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    fontSize: '0.82rem',
+                    color: '#F5F6F2'
                   }}
                 >
-                  {Math.round(convergence * 100)}% UNIFIED
-                </span>
-              </div>
-            </div>
-
-            {/* Scroll Progress Indicator Bar */}
-            <div
-              style={{
-                maxWidth: 320,
-                margin: '18px auto 0',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12
-              }}
-            >
-              <span className="id-mono-tag" style={{ fontSize: '0.64rem', color: '#A5AEA7' }}>
-                FRAGMENTED
-              </span>
-              <div
-                style={{
-                  flex: 1,
-                  height: 3,
-                  background: 'rgba(180, 255, 190, 0.12)',
-                  borderRadius: 9999,
-                  overflow: 'hidden'
-                }}
-              >
-                <div
-                  style={{
-                    width: `${Math.round(convergence * 100)}%`,
-                    height: '100%',
-                    background: 'linear-gradient(90deg, #003D23, #39F500, #73FF75)'
-                  }}
-                />
-              </div>
-              <span className="id-mono-tag" style={{ fontSize: '0.64rem' }}>
-                CONNECTED
-              </span>
+                  <span
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: '50%',
+                      background: '#39F500'
+                    }}
+                  />
+                  <span>{frag.title}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-
-        <style>{`
-          @media (max-width: 640px) {
-            .id-mobile-fragments {
-              display: flex !important;
-            }
-          }
-        `}</style>
       </section>
 
       {/* =====================================================================

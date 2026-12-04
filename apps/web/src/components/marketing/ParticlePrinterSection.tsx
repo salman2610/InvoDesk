@@ -576,19 +576,24 @@ export const ParticlePrinterSection: React.FC = () => {
     window.addEventListener('resize', resize);
     resize();
 
-    // Drive stage from scroll through section unless user clicked a manual stage button
+    // Drive stage directly from scroll progress through the 260vh pinned zone
     const onScroll = () => {
-      if (manualStageRef.current !== null) return;
       const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / Math.max(1, section.offsetHeight * 0.8)));
-      const next = progress < 0.2 ? 0 : progress < 0.5 ? 1 : progress < 0.78 ? 2 : 3;
+      const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      // If user clicked a stage pill, allow scroll to reclaim control once they scroll significantly
+      if (manualStageRef.current !== null && Math.abs(rect.top) > 120) {
+        manualStageRef.current = null;
+      }
+      if (manualStageRef.current !== null) return;
+      const next = progress < 0.16 ? 0 : progress < 0.45 ? 1 : progress < 0.72 ? 2 : 3;
       if (next !== stageRef.current) {
         stageRef.current = next;
         setActiveStage(next);
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     let mx = 0,
       my = 0,
@@ -879,112 +884,117 @@ export const ParticlePrinterSection: React.FC = () => {
     <section
       id="particle-printer"
       ref={sectionRef}
-      className="id-section"
       style={{
         position: 'relative',
-        paddingTop: 72,
-        paddingBottom: 72
+        height: '220vh',
+        zIndex: 3
       }}
     >
-      <div className="id-container">
+      {/* Pinned Full-Viewport Scroll-Triggered Stage */}
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          width: '100%',
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: 'clamp(76px, 9vh, 104px) 0 28px',
+          background:
+            'radial-gradient(62% 58% at 50% 50%, rgba(12, 46, 28, 0.34) 0%, rgba(3, 11, 7, 0.98) 76%)'
+        }}
+      >
         <div
+          ref={glowRef}
+          aria-hidden="true"
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: 24,
-            marginBottom: 28
+            position: 'absolute',
+            inset: 0,
+            background:
+              'radial-gradient(44% 42% at 50% 48%, rgba(57, 245, 0, 0.26), rgba(16, 185, 129, 0.09) 45%, transparent 72%)',
+            opacity: 0,
+            mixBlendMode: 'screen',
+            pointerEvents: 'none'
           }}
-        >
-          <div>
-            <div className="id-eyebrow" style={{ marginBottom: 14 }}>
-              INTERACTIVE 3D PARTICLE ENGINE • 48,000 PARTICLES
-            </div>
-            <h2 className="id-headline-xl">
-              From thermal ink to{' '}
-              <span className="id-serif-accent">living brand.</span>
-            </h2>
-          </div>
+        />
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {STAGES.map(st => {
-              const active = activeStage === st.id;
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => selectStage(st.id)}
-                  style={{
-                    padding: '9px 15px',
-                    borderRadius: 9999,
-                    background: active ? '#39F500' : 'rgba(7, 19, 13, 0.88)',
-                    color: active ? '#030B07' : '#F5F6F2',
-                    border: active
-                      ? '1px solid #73FF75'
-                      : '1px solid rgba(180, 255, 190, 0.2)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {st.label}
-                </button>
-              );
-            })}
+        {/* Top Header + Interactive Stage Selector */}
+        <div className="id-container" style={{ position: 'relative', zIndex: 4, pointerEvents: 'none' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: 18
+            }}
+          >
+            <div>
+              <div className="id-eyebrow" style={{ marginBottom: 10 }}>
+                SCROLL-TRIGGERED 3D PARTICLE ENGINE • 48,000 PARTICLES
+              </div>
+              <h2 className="id-headline-lg">
+                From thermal ink to{' '}
+                <span className="id-serif-accent">living brand.</span>
+              </h2>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, pointerEvents: 'auto' }}>
+              {STAGES.map(st => {
+                const active = activeStage === st.id;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => selectStage(st.id)}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: 9999,
+                      background: active ? '#39F500' : 'rgba(7, 19, 13, 0.88)',
+                      color: active ? '#030B07' : '#F5F6F2',
+                      border: active
+                        ? '1px solid #73FF75'
+                        : '1px solid rgba(180, 255, 190, 0.2)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.7rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    {st.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Interactive 3D Particle Canvas Viewport */}
-        <div
-          className="id-glass-card"
+        {/* Full-Screen Particle Canvas */}
+        <canvas
+          ref={canvasRef}
           style={{
-            position: 'relative',
-            height: 'clamp(440px, 66vh, 640px)',
-            borderRadius: 28,
-            overflow: 'hidden',
-            background:
-              'radial-gradient(65% 60% at 50% 50%, rgba(12, 46, 28, 0.35) 0%, rgba(3, 11, 7, 0.96) 75%)',
-            border: '1px solid rgba(115, 255, 117, 0.3)'
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            display: 'block',
+            cursor: 'grab',
+            zIndex: 2
           }}
-        >
-          <div
-            ref={glowRef}
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'radial-gradient(45% 42% at 50% 48%, rgba(57, 245, 0, 0.24), rgba(16, 185, 129, 0.08) 45%, transparent 72%)',
-              opacity: 0,
-              mixBlendMode: 'screen',
-              pointerEvents: 'none'
-            }}
-          />
-          <canvas
-            ref={canvasRef}
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'block',
-              cursor: 'grab'
-            }}
-          />
+        />
 
+        {/* Bottom HUD Prompt */}
+        <div className="id-container" style={{ position: 'relative', zIndex: 4, pointerEvents: 'none' }}>
           <div
             style={{
-              position: 'absolute',
-              bottom: 18,
-              left: 24,
-              right: 24,
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'space-between',
               alignItems: 'center',
-              gap: 12,
-              pointerEvents: 'none'
+              gap: 12
             }}
           >
             <span
@@ -998,7 +1008,7 @@ export const ParticlePrinterSection: React.FC = () => {
                 border: '1px solid rgba(180, 255, 190, 0.16)'
               }}
             >
-              MOVE POINTER TO DISPERSE PARTICLES • DRAG TO ROTATE 3D PRINTER
+              SCROLL TO ADVANCE STAGES • MOVE POINTER TO DISPERSE • DRAG TO ROTATE
             </span>
             <span
               style={{

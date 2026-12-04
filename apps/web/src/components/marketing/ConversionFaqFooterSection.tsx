@@ -1026,14 +1026,13 @@ export const ConversionFaqFooterSection: React.FC = () => {
 
       {/* =====================================================================
           20. FINAL CONVERSION EXPERIENCE — "Make your business flow better."
-          Brings back the sculptural invoice ribbon & connected module ecosystem
           ===================================================================== */}
       <section
         id="final-cta"
         style={{
           position: 'relative',
           zIndex: 3,
-          padding: 'clamp(96px, 13vw, 165px) 0 clamp(80px, 10vw, 120px)',
+          padding: 'clamp(64px, 8vw, 100px) 0',
           overflow: 'hidden'
         }}
       >
