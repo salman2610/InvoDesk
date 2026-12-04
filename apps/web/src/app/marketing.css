@@ -14,9 +14,13 @@ html {
 .invodesk-marketing-root {
   --id-bg-primary: #030B07;
   --id-bg-secondary: #07130D;
+  --id-bg-nav: rgba(3, 11, 7, 0.84);
+  --id-bg-surface: rgba(7, 19, 13, 0.85);
+  --id-bg-surface-deep: rgba(3, 11, 7, 0.82);
   --id-emerald-deep: #003D23;
   --id-green-primary: #39F500;
   --id-emerald-highlight: #73FF75;
+  --id-accent-ink: #39F500;
   --id-mint: #B8FFD0;
   --id-text-primary: #F5F6F2;
   --id-text-secondary: #BCC5BE;
@@ -25,10 +29,11 @@ html {
   --id-border-subtle: rgba(180, 255, 190, 0.12);
   --id-glass-bg: linear-gradient(145deg, rgba(10, 28, 19, 0.92) 0%, rgba(4, 13, 9, 0.96) 100%);
   --id-glass-elevated: linear-gradient(145deg, rgba(14, 40, 27, 0.94) 0%, rgba(5, 16, 11, 0.98) 100%);
+  --id-shadow-card: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(184, 255, 208, 0.14);
 
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   background-color: var(--id-bg-primary);
   color: var(--id-text-primary);
@@ -38,7 +43,99 @@ html {
   max-width: 100vw;
   overflow-x: clip;
   position: relative;
-  selection-background-color: rgba(57, 245, 0, 0.25);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.invodesk-marketing-root[data-marketing-theme="light"] {
+  --id-bg-primary: #F3F7F4;
+  --id-bg-secondary: #E7EFEA;
+  --id-bg-nav: rgba(243, 247, 244, 0.88);
+  --id-bg-surface: rgba(255, 255, 255, 0.9);
+  --id-bg-surface-deep: rgba(235, 243, 238, 0.9);
+  --id-emerald-deep: #126948;
+  --id-green-primary: #16A34A;
+  --id-emerald-highlight: #15803D;
+  --id-accent-ink: #12803E;
+  --id-mint: #0F5C36;
+  --id-text-primary: #0B1F15;
+  --id-text-secondary: #43594D;
+  --id-border: rgba(18, 105, 72, 0.18);
+  --id-border-strong: rgba(22, 163, 74, 0.45);
+  --id-border-subtle: rgba(18, 105, 72, 0.11);
+  --id-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 247, 243, 0.96) 100%);
+  --id-glass-elevated: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(234, 245, 238, 0.98) 100%);
+  --id-shadow-card: 0 18px 46px rgba(11, 31, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.invodesk-marketing-root[data-marketing-theme="light"] .id-nav-link {
+  color: rgba(11, 31, 21, 0.78);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-nav-link:hover {
+  color: #0B1F15;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-rail-item {
+  color: rgba(67, 89, 77, 0.75);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-rail-item.is-active {
+  color: #0B1F15;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0B1F15;
+  border-color: rgba(18, 105, 72, 0.24);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-btn-ghost-play {
+  color: #0B1F15;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-input,
+.invodesk-marketing-root[data-marketing-theme="light"] .id-select {
+  background: #FFFFFF;
+  color: #0B1F15;
+  border-color: rgba(18, 105, 72, 0.22);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-serif-accent {
+  color: #15803D;
+  text-shadow: 0 0 24px rgba(22, 163, 74, 0.16);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] .id-studio-grain {
+  opacity: 0.015;
+}
+/* Ensure dark-mode glass cards & nested sections adapt gracefully in Light Mode */
+.invodesk-marketing-root[data-marketing-theme="light"] .id-glass-card {
+  background: var(--id-glass-bg) !important;
+  color: var(--id-text-primary);
+  box-shadow: var(--id-shadow-card);
+}
+.invodesk-marketing-root[data-marketing-theme="light"] #offline-first .id-glass-card,
+.invodesk-marketing-root[data-marketing-theme="light"] #desktop-downloads .id-glass-card,
+.invodesk-marketing-root[data-marketing-theme="light"] #commercial-access .id-glass-card,
+.invodesk-marketing-root[data-marketing-theme="light"] #maturity .id-glass-card {
+  color: #0B1F15;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] #maturity .id-glass-card *,
+.invodesk-marketing-root[data-marketing-theme="light"] #desktop-downloads .id-glass-card h3,
+.invodesk-marketing-root[data-marketing-theme="light"] #commercial-access .id-glass-card label,
+.invodesk-marketing-root[data-marketing-theme="light"] #commercial-access .id-glass-card div {
+  color: inherit;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] #faq button span {
+  color: #0B1F15 !important;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] #faq p {
+  color: #43594D !important;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] footer {
+  background: #E7EFEA !important;
+  color: #43594D !important;
+}
+.invodesk-marketing-root[data-marketing-theme="light"] footer a {
+  color: #126948 !important;
+}
+/* Keep interactive POS Terminal & Particle Printer dark-framed like luxury hardware screens */
+.invodesk-marketing-root[data-marketing-theme="light"] #pos-showcase .id-glass-card,
+.invodesk-marketing-root[data-marketing-theme="light"] #particle-printer {
+  background: #040E09 !important;
+  color: #F5F6F2 !important;
 }
 
 .invodesk-marketing-root ::selection {
@@ -205,6 +302,23 @@ html {
 
 .id-btn-primary:active {
   transform: translateY(0) scale(0.985);
+}
+
+@keyframes idCtaSheen {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  28%, 100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+.id-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: idCtaSheen 5.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .id-btn-secondary {

@@ -33,43 +33,43 @@ const ORBITAL_NODES: Array<{
   left: string;
   targetHref: string;
 }> = [
-  {
-    id: 'Billing',
-    label: 'Billing',
-    metric: '3-Sec Counter Bill',
-    detail: 'CGST/SGST & IGST slabs (0–28%) + ESC/POS slip',
-    top: '22%',
-    left: '8%',
-    targetHref: '#pos-showcase'
-  },
-  {
-    id: 'Inventory',
-    label: 'Inventory',
-    metric: 'Atomic Stock Locks',
-    detail: 'Barcode SKUs, HSN codes & low-stock thresholds',
-    top: '11%',
-    left: '64%',
-    targetHref: '#inventory-showcase'
-  },
-  {
-    id: 'Sales',
-    label: 'Sales',
-    metric: 'Cash • UPI • Card • Khata',
-    detail: 'Dynamic NPCI QR & running customer credit ledger',
-    top: '44%',
-    left: '68%',
-    targetHref: '#live-demo'
-  },
-  {
-    id: 'Analytics',
-    label: 'Analytics',
-    metric: 'Live GSTR-1 & Revenue',
-    detail: 'Daily velocity, receivables & branch valuation',
-    top: '76%',
-    left: '56%',
-    targetHref: '#analytics-showcase'
-  }
-];
+    {
+      id: 'Billing',
+      label: 'Billing',
+      metric: '3-Sec Counter Bill',
+      detail: 'CGST/SGST & IGST slabs (0–28%) + ESC/POS slip',
+      top: '22%',
+      left: '8%',
+      targetHref: '#pos-showcase'
+    },
+    {
+      id: 'Inventory',
+      label: 'Inventory',
+      metric: 'Atomic Stock Locks',
+      detail: 'Barcode SKUs, HSN codes & low-stock thresholds',
+      top: '11%',
+      left: '64%',
+      targetHref: '#inventory-showcase'
+    },
+    {
+      id: 'Sales',
+      label: 'Sales',
+      metric: 'Cash • UPI • Card • Khata',
+      detail: 'Dynamic NPCI QR & running customer credit ledger',
+      top: '44%',
+      left: '68%',
+      targetHref: '#live-demo'
+    },
+    {
+      id: 'Analytics',
+      label: 'Analytics',
+      metric: 'Live GSTR-1 & Revenue',
+      detail: 'Daily velocity, receivables & branch valuation',
+      top: '76%',
+      left: '56%',
+      targetHref: '#analytics-showcase'
+    }
+  ];
 
 const BUSINESS_SEGMENTS = [
   { name: 'Retail Stores', tag: 'Barcode & Counter POS' },
@@ -240,9 +240,9 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                   fontWeight: 500,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: '#BCC5BE',
+                  color: 'var(--id-text-secondary)',
                   paddingBottom: 10,
-                  borderBottom: '1.5px solid #39F500',
+                  borderBottom: '1.5px solid var(--id-green-primary)',
                   marginBottom: 26
                 }}
               >
@@ -293,7 +293,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 style={{
                   maxWidth: 470,
                   marginBottom: 38,
-                  color: '#A5AEA7'
+                  color: 'var(--id-text-secondary)'
                 }}
               >
                 Billing, inventory, sales and operations — all in one connected workspace.
@@ -360,7 +360,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                       style={{
                         fontFamily: 'var(--font-serif)',
                         fontSize: '1.42rem',
-                        color: '#F5F6F2',
+                        color: 'var(--id-text-primary)',
                         letterSpacing: '0.02em',
                         lineHeight: 1.1
                       }}
@@ -371,7 +371,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.66rem',
-                        color: '#BCC5BE',
+                        color: 'var(--id-text-secondary)',
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
                         marginTop: 6
@@ -450,9 +450,9 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
           position: 'relative',
           zIndex: 3,
           padding: '28px 0',
-          borderTop: '1px solid rgba(180, 255, 190, 0.1)',
-          borderBottom: '1px solid rgba(180, 255, 190, 0.1)',
-          background: 'rgba(5, 14, 10, 0.88)'
+          borderTop: '1px solid var(--id-border-subtle)',
+          borderBottom: '1px solid var(--id-border-subtle)',
+          background: 'var(--id-bg-secondary)'
         }}
       >
         <div style={{ overflow: 'hidden' }}>
@@ -465,7 +465,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                   alignItems: 'center',
                   gap: 14,
                   padding: '0 34px',
-                  borderRight: '1px solid rgba(180, 255, 190, 0.12)',
+                  borderRight: '1px solid var(--id-border-subtle)',
                   whiteSpace: 'nowrap'
                 }}
               >
@@ -473,7 +473,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                   style={{
                     fontFamily: 'var(--font-serif)',
                     fontSize: '1.45rem',
-                    color: '#F5F6F2',
+                    color: 'var(--id-text-primary)',
                     letterSpacing: '-0.01em'
                   }}
                 >
@@ -483,9 +483,9 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.66rem',
-                    color: '#73FF75',
-                    background: 'rgba(0, 61, 35, 0.48)',
-                    border: '1px solid rgba(180, 255, 190, 0.16)',
+                    color: 'var(--id-emerald-highlight)',
+                    background: 'var(--id-bg-surface)',
+                    border: '1px solid var(--id-border)',
                     padding: '3px 9px',
                     borderRadius: 9999,
                     textTransform: 'uppercase',

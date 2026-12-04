@@ -40,9 +40,29 @@ export default function InvoDeskAdvertisingExperience() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [showMobileBar, setShowMobileBar] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [activeHeroModule, setActiveHeroModule] = useState<
     'Billing' | 'Inventory' | 'Sales' | 'Analytics' | null
   >(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('invodesk_marketing_theme');
+      if (saved === 'light' || saved === 'dark') {
+        setTheme(saved);
+      }
+    } catch {}
+  }, []);
+
+  const handleToggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('invodesk_marketing_theme', next);
+      localStorage.setItem('invodesk_theme', next);
+      document.documentElement.setAttribute('data-theme', next);
+    } catch {}
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -252,7 +272,11 @@ export default function InvoDeskAdvertisingExperience() {
   }, []);
 
   return (
-    <div ref={rootRef} className="invodesk-marketing-root">
+    <div
+      ref={rootRef}
+      className="invodesk-marketing-root"
+      data-marketing-theme={theme}
+    >
       {/* Top Scroll-Linked Emerald Thread Indicator */}
       <div
         ref={progressBarRef}
@@ -279,7 +303,11 @@ export default function InvoDeskAdvertisingExperience() {
       <InvoiceWebGLStage activeModule={activeHeroModule} />
 
       {/* Navigation + Right-Side Editorial Scroll Spy Rail */}
-      <MarketingNav activeSection={activeSection} />
+      <MarketingNav
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
 
       {/* Main 5-Chapter Advertising Flow (Tight, High-Impact, Zero Bloat) */}
       <main>

@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X, Sun, Moon } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { MagneticWrap } from './MagneticWrap';
 
 interface MarketingNavProps {
   activeSection: string;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 const NAV_DROPDOWNS = {
@@ -36,7 +38,11 @@ const RAIL_ITEMS = [
   { id: 'commercial-access', num: '05', label: 'Pricing' }
 ];
 
-export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => {
+export const MarketingNav: React.FC<MarketingNavProps> = ({
+  activeSection,
+  theme,
+  onToggleTheme
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<'product' | 'solutions' | 'resources' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -59,10 +65,10 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => 
           right: 0,
           zIndex: 60,
           padding: scrolled ? '12px 0' : '20px 0',
-          background: scrolled ? 'rgba(3, 11, 7, 0.82)' : 'transparent',
+          background: scrolled ? 'var(--id-bg-nav)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
           WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(180, 255, 190, 0.12)' : '1px solid transparent',
+          borderBottom: scrolled ? '1px solid var(--id-border-subtle)' : '1px solid transparent',
           transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >
@@ -87,17 +93,17 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => 
             }}
             aria-label="InvoDesk Home"
           >
-            <BrandLogo variant="mark" height={34} width={34} isDark={true} />
+            <BrandLogo variant="mark" height={34} width={34} isDark={theme === 'dark'} />
             <span
               style={{
                 fontFamily: 'var(--font-ui)',
                 fontWeight: 700,
                 fontSize: '1.22rem',
                 letterSpacing: '-0.03em',
-                color: '#F3F3EF'
+                color: 'var(--id-text-primary)'
               }}
             >
-              Invo<span style={{ color: '#73FF75' }}>Desk</span>
+              Invo<span style={{ color: 'var(--id-emerald-highlight)' }}>Desk</span>
             </span>
           </a>
 
@@ -199,12 +205,34 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({ activeSection }) => 
             </a>
           </nav>
 
-          {/* Right Auth & Primary CTA */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          {/* Right Theme Toggle, Auth & Primary CTA */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 9999,
+                background: 'var(--id-bg-surface)',
+                border: '1px solid var(--id-border)',
+                color: 'var(--id-text-primary)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                transition: 'all 0.25s ease'
+              }}
+            >
+              {theme === 'dark' ? <Sun size={15} color="#73FF75" /> : <Moon size={15} color="#15803D" />}
+            </button>
+
             <Link
               href="/pos"
               className="id-nav-link id-hide-mobile"
-              style={{ fontWeight: 500, color: '#F3F3EF' }}
+              style={{ fontWeight: 500, color: 'var(--id-text-primary)' }}
             >
               Sign in
             </Link>
