@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -17,6 +18,11 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { MagneticWrap } from './MagneticWrap';
+
+const FooterLogoParticles = dynamic(
+  () => import('./FooterLogoParticles').then(m => m.FooterLogoParticles),
+  { ssr: false }
+);
 
 const INDIAN_STATES = [
   { code: '27', name: 'Maharashtra' },
@@ -77,7 +83,9 @@ const FAQ_ITEMS = [
   }
 ];
 
-export const ConversionFaqFooterSection: React.FC = () => {
+export const ConversionFaqFooterSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
+  theme = 'dark'
+}) => {
   // Exact Onboarding Form State (All 8 fields preserved!)
   const [formData, setFormData] = useState({
     businessName: '',
@@ -1199,12 +1207,15 @@ export const ConversionFaqFooterSection: React.FC = () => {
         style={{
           position: 'relative',
           zIndex: 3,
-          borderTop: '1px solid rgba(180, 255, 190, 0.14)',
-          background: 'rgba(3, 11, 7, 0.96)',
+          borderTop: '1px solid var(--id-border-subtle)',
+          background: theme === 'light' ? 'rgba(246, 248, 246, 0.92)' : 'rgba(3, 11, 7, 0.92)',
+          backdropFilter: 'blur(22px)',
+          WebkitBackdropFilter: 'blur(22px)',
           padding: '52px 0 88px'
         }}
       >
         <div className="id-container">
+          <FooterLogoParticles theme={theme} />
           <div
             style={{
               display: 'flex',
@@ -1217,7 +1228,12 @@ export const ConversionFaqFooterSection: React.FC = () => {
             }}
           >
             <div style={{ maxWidth: 360 }}>
-              <BrandLogo variant="dark" height={38} width={166} isDark={true} />
+              <BrandLogo
+                variant={theme === 'light' ? 'horizontal' : 'dark'}
+                height={38}
+                width={166}
+                isDark={theme === 'dark'}
+              />
               <p style={{ fontSize: '0.84rem', color: 'var(--id-text-secondary)', lineHeight: 1.6, marginTop: 12 }}>
                 Unified GST billing, offline-first SQLite retail POS, multi-branch stock locking, and
                 customer Khata management.

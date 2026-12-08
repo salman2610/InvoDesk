@@ -516,71 +516,63 @@ export const ArchitectureAndDesktopSection: React.FC = () => {
           </div>
 
           <div
-            className="id-glass-card"
             style={{
-              padding: 'clamp(24px, 3.5vw, 36px)',
-              borderRadius: 24,
-              background:
-                'linear-gradient(90deg, rgba(6, 22, 14, 0.94) 0%, rgba(12, 46, 28, 0.88) 50%, rgba(6, 22, 14, 0.94) 100%)',
-              border: '1px solid rgba(115, 255, 117, 0.38)',
-              boxShadow:
-                '0 28px 70px rgba(0, 0, 0, 0.75), 0 0 55px rgba(57, 245, 0, 0.14), inset 0 1px 0 rgba(184, 255, 208, 0.25)'
+              borderTop: '1px solid var(--id-border)',
+              borderBottom: '1px solid var(--id-border)',
+              padding: 'clamp(28px, 4vw, 44px) 0',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: 28
             }}
           >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: 24
-              }}
-            >
-              {[
-                {
-                  metric: '79',
-                  label: 'Automated Test Cases',
-                  sub: '9 Vitest suites • 56/56 Desktop RC certified'
-                },
-                {
-                  metric: '5,000',
-                  label: 'Offline Queue Capacity',
-                  sub: 'Local SQLite outbox mutations per terminal'
-                },
-                {
-                  metric: '15×',
-                  label: 'Branch Terminal Locks',
-                  sub: 'Concurrent POS checkouts verified collision-free'
-                },
-                {
-                  metric: '3 Builds',
-                  label: 'Windows & Linux Ready',
-                  sub: '.exe (100 MB) • .deb (86 MB) • AppImage (120 MB)'
-                }
-              ].map(item => (
+            {[
+              {
+                metric: '79',
+                label: 'Automated Test Cases',
+                sub: '9 Vitest suites • 56/56 Desktop RC certified'
+              },
+              {
+                metric: '5,000',
+                label: 'Offline Queue Capacity',
+                sub: 'Local SQLite outbox mutations per terminal'
+              },
+              {
+                metric: '15×',
+                label: 'Branch Terminal Locks',
+                sub: 'Concurrent POS checkouts verified collision-free'
+              },
+              {
+                metric: '3 Builds',
+                label: 'Windows & Linux Ready',
+                sub: '.exe (100 MB) • .deb (86 MB) • AppImage (120 MB)'
+              }
+            ].map((item, idx) => (
+              <div
+                key={item.label}
+                style={{
+                  padding: '6px 18px',
+                  borderLeft: idx === 0 ? 'none' : '1px solid var(--id-border-subtle)'
+                }}
+              >
                 <div
-                  key={item.label}
                   style={{
-                    padding: '8px 14px',
-                    borderLeft: '2px solid rgba(57, 245, 0, 0.45)'
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: 'clamp(2.6rem, 4vw, 3.6rem)',
+                    fontWeight: 700,
+                    letterSpacing: '-0.04em',
+                    lineHeight: 0.94,
+                    color: 'var(--id-text-primary)',
+                    marginBottom: 10
                   }}
                 >
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '2.8rem',
-                      lineHeight: 0.95,
-                      color: 'var(--id-text-primary)',
-                      marginBottom: 6
-                    }}
-                  >
-                    {item.metric}
-                  </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--id-emerald-highlight)', marginBottom: 3 }}>
-                    {item.label}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--id-text-secondary)', lineHeight: 1.4 }}>{item.sub}</div>
+                  {item.metric}
                 </div>
-              ))}
-            </div>
+                <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--id-emerald-highlight)', marginBottom: 4 }}>
+                  {item.label}
+                </div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>{item.sub}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

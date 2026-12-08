@@ -155,7 +155,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
           zIndex: 3
         }}
       >
-        {/* Rich Studio Emerald Atmosphere & Diagonal Light Cone (matching reference) */}
+        {/* Subtle editorial left-column legibility vignette over the 3D studio scene */}
         <div
           aria-hidden="true"
           style={{
@@ -165,56 +165,16 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
             overflow: 'hidden'
           }}
         >
-          {/* Top-right diagonal emerald aurora sweep */}
           <div
             style={{
               position: 'absolute',
-              top: '-18%',
-              right: '2%',
-              width: 'min(960px, 95vw)',
-              height: 'min(920px, 95vw)',
+              top: '18%',
+              left: '-4%',
+              width: 540,
+              height: 480,
               background:
-                'radial-gradient(ellipse 62% 52% at 62% 44%, rgba(57, 245, 0, 0.22) 0%, rgba(0, 92, 52, 0.28) 38%, rgba(0, 42, 24, 0.12) 62%, transparent 78%)',
-              filter: 'blur(54px)'
-            }}
-          />
-          {/* Subtle architectural micro-grid & emerald ambient glow on the left */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage:
-                'linear-gradient(rgba(115, 255, 117, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(115, 255, 117, 0.04) 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-              maskImage: 'radial-gradient(ellipse 52% 68% at 22% 52%, black 25%, transparent 78%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 52% 68% at 22% 52%, black 25%, transparent 78%)'
-            }}
-          />
-          {/* Subtle emerald mist behind "clarity." */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '28%',
-              left: '4%',
-              width: 560,
-              height: 460,
-              background:
-                'radial-gradient(circle, rgba(57, 245, 0, 0.14) 0%, rgba(0, 72, 40, 0.22) 44%, transparent 76%)',
-              filter: 'blur(65px)'
-            }}
-          />
-          {/* Diagonal volumetric light beam behind the invoice ribbon */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '-15%',
-              right: '14%',
-              width: 340,
-              height: '135%',
-              background:
-                'linear-gradient(180deg, rgba(115, 255, 117, 0.16) 0%, rgba(57, 245, 0, 0.12) 48%, rgba(0, 61, 35, 0.04) 100%)',
-              transform: 'rotate(34deg)',
-              filter: 'blur(48px)'
+                'radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, rgba(0, 42, 24, 0.08) 48%, transparent 74%)',
+              filter: 'blur(55px)'
             }}
           />
         </div>
@@ -310,7 +270,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 }}
               >
                 <MagneticWrap strength={0.22}>
-                  <a href="#commercial-access" className="id-btn-primary">
+                  <a href="#command-deck" className="id-btn-primary">
                     <span>Start Free Trial</span>
                     <ArrowUpRight size={17} strokeWidth={2.3} />
                   </a>
@@ -336,7 +296,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                 className="hero-stagger"
                 style={{
                   marginTop: 52,
-                  maxWidth: 540,
+                  maxWidth: 590,
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                   paddingTop: 22,
@@ -359,10 +319,11 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
                     <div
                       style={{
                         fontFamily: 'var(--font-serif)',
-                        fontSize: '1.42rem',
+                        fontSize: '1.38rem',
                         color: 'var(--id-text-primary)',
                         letterSpacing: '0.02em',
-                        lineHeight: 1.1
+                        lineHeight: 1.1,
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       {item.val}
@@ -384,59 +345,15 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Clean Orbital Light Ring framing the unobstructed 3D Thermal Invoice */}
+            {/* Right Column: Open Stage framing the 3D Thermal Printer & Receipt */}
             <div
               className="id-hide-mobile"
               style={{
                 position: 'relative',
                 minHeight: 'clamp(390px, 56vh, 580px)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
                 pointerEvents: 'none'
               }}
-            >
-              {/* Subtle Orbital Light Ring */}
-              <svg
-                viewBox="0 0 600 560"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  maxWidth: 590,
-                  overflow: 'visible',
-                  pointerEvents: 'none'
-                }}
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="heroOrbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#73FF75" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#39F500" stopOpacity="0.22" />
-                    <stop offset="100%" stopColor="#B8FFD0" stopOpacity="0.04" />
-                  </linearGradient>
-                </defs>
-
-                <ellipse
-                  cx="315"
-                  cy="275"
-                  rx="235"
-                  ry="188"
-                  transform="rotate(-14 315 275)"
-                  fill="none"
-                  stroke="url(#heroOrbitStroke)"
-                  strokeWidth="1.15"
-                  strokeDasharray="5 7"
-                />
-
-                <path
-                  d="M 102 185 C 195 62, 425 58, 516 196 C 578 292, 515 426, 365 458"
-                  fill="none"
-                  stroke="url(#heroOrbitStroke)"
-                  strokeWidth="1.35"
-                  className="hero-orbit-path"
-                />
-              </svg>
-            </div>
+            />
           </div>
         </div>
       </section>

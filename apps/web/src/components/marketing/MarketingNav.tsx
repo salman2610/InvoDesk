@@ -14,28 +14,27 @@ interface MarketingNavProps {
 
 const NAV_DROPDOWNS = {
   product: [
-    { label: '3D Particle Thermal Engine', desc: 'Scroll-triggered print → tear → morph', href: '#particle-printer' },
-    { label: 'Complete Workspace', desc: 'Connected billing, stock & ledger', href: '#workspace' },
-    { label: 'POS & GST Billing', desc: 'Interactive 3-second checkout counter', href: '#pos-showcase' }
+    { label: '3D Print & Sync Flow', desc: 'Watch scan → print → tear → phone sync', href: '#story-beats' },
+    { label: 'Interactive POS Studio', desc: 'Test barcode scan, GST & dynamic UPI QR', href: '#command-deck' },
+    { label: 'Full Web POS Counter', desc: 'Launch the live counter workspace', href: '/pos' }
   ],
   solutions: [
     { label: 'Retail Segments', desc: 'Supermarkets, pharmacies, fashion & grocery', href: '#positioning' },
-    { label: 'Offline-First SQLite', desc: 'Zero-downtime local counter billing', href: '#offline-first' },
-    { label: 'Native Desktop Apps', desc: 'Windows 10/11 & Linux standalone builds', href: '#desktop-downloads' }
+    { label: 'Offline SQLite WAL', desc: '5,000-bill local outbox & atomic locks', href: '#story-beats' },
+    { label: 'Native Desktop Builds', desc: 'Windows .exe & Linux .deb / AppImage', href: '#command-deck' }
   ],
   resources: [
-    { label: 'Live POS Experience', desc: 'Test barcode scan & thermal receipt', href: '#live-demo' },
-    { label: 'Verified Metrics', desc: 'Automated test & hardware matrix', href: '#maturity' },
-    { label: 'Questions & Answers', desc: 'Trial permissions & hardware FAQ', href: '#faq' }
+    { label: '7-Day Free Pass', desc: 'Instant tenant & terminal provisioning', href: '#command-deck' },
+    { label: 'Questions & Answers', desc: 'Trial permissions & hardware FAQ', href: '#command-deck' },
+    { label: 'Contact Licensing', desc: 'Reach Salmanul Faris directly', href: '#site-footer' }
   ]
 };
 
 const RAIL_ITEMS = [
   { id: 'hero', num: '01', label: 'Home' },
-  { id: 'workspace', num: '02', label: 'Product' },
-  { id: 'offline-first', num: '03', label: 'Solutions' },
-  { id: 'maturity', num: '04', label: 'Architecture' },
-  { id: 'commercial-access', num: '05', label: 'Pricing' }
+  { id: 'story-beats', num: '02', label: 'Workflow' },
+  { id: 'command-deck', num: '03', label: 'Studio' },
+  { id: 'site-footer', num: '04', label: 'Connect' }
 ];
 
 export const MarketingNav: React.FC<MarketingNavProps> = ({
@@ -89,7 +88,7 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({
               alignItems: 'center',
               gap: 11,
               textDecoration: 'none',
-              color: '#F3F3EF'
+              color: 'var(--id-text-primary)'
             }}
             aria-label="InvoDesk Home"
           >

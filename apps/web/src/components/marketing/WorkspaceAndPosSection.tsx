@@ -529,170 +529,98 @@ export const WorkspaceAndPosSection: React.FC = () => {
                 flows directly into stock valuation, GST documentation, and executive intelligence.
               </p>
 
-              {/* Asymmetric 4-Capability Architectural Composition (Each visually distinct!) */}
+              {/* Architectural Hairline Editorial Grid (01 - 04) */}
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '1.15fr 0.85fr',
-                  gap: 16
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '0 28px',
+                  borderBottom: '1px solid var(--id-border-subtle)'
                 }}
-                className="id-form-grid"
               >
-                {/* Module 1: Wide Highlight Feature with Live Speed Bar */}
-                <a
-                  href="#pos-showcase"
-                  style={{
-                    textDecoration: 'none',
-                    padding: '22px',
-                    borderRadius: 20,
-                    background:
-                      'linear-gradient(135deg, rgba(0, 61, 35, 0.55) 0%, rgba(7, 19, 13, 0.88) 100%)',
-                    border: '1px solid rgba(115, 255, 117, 0.3)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 14,
-                    transition: 'transform 0.25s ease, border-color 0.25s ease'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Receipt size={22} color="#39F500" />
-                    <span className="id-mono-tag" style={{ fontSize: '0.64rem' }}>
-                      01 // COUNTER
-                    </span>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
-                      POS &amp; Billing
-                    </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
-                      Fast, GST-ready billing with Cash, NPCI UPI QR, Card &amp; Khata credit.
-                    </div>
-                  </div>
-                </a>
-
-                {/* Module 2: Vertical Stock Pulse Treatment */}
-                <a
-                  href="#inventory-showcase"
-                  style={{
-                    textDecoration: 'none',
-                    padding: '22px',
-                    borderRadius: 20,
-                    background: 'var(--id-bg-surface)',
-                    border: '1px solid rgba(180, 255, 190, 0.16)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 14
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Package size={22} color="#73FF75" />
-                    <div style={{ display: 'flex', gap: 3 }}>
-                      {[100, 72, 38].map(w => (
-                        <span
-                          key={w}
-                          style={{
-                            width: 5,
-                            height: 14,
-                            borderRadius: 2,
-                            background: w > 50 ? '#39F500' : 'rgba(184, 255, 208, 0.35)'
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
-                      Inventory
-                    </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
-                      Track products, stock and movements.
-                    </div>
-                  </div>
-                </a>
-
-                {/* Module 3: Document Frame Treatment */}
-                <a
-                  href="#invoicing-showcase"
-                  style={{
-                    textDecoration: 'none',
-                    padding: '22px',
-                    borderRadius: 20,
-                    background: 'rgba(5, 15, 10, 0.84)',
-                    border: '1px dashed rgba(180, 255, 190, 0.24)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 14
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <FileText size={22} color="#B8FFD0" />
-                    <span
+                {[
+                  {
+                    num: '01',
+                    href: '#pos-showcase',
+                    title: 'POS & Billing',
+                    desc: 'Fast GST checkout with Cash, NPCI UPI QR, Card & Khata.',
+                    Icon: Receipt,
+                    tag: 'COUNTER'
+                  },
+                  {
+                    num: '02',
+                    href: '#inventory-showcase',
+                    title: 'Inventory',
+                    desc: 'Atomic SKU locks, HSN codes & low-stock alerts.',
+                    Icon: Package,
+                    tag: 'STOCK'
+                  },
+                  {
+                    num: '03',
+                    href: '#invoicing-showcase',
+                    title: 'Invoicing',
+                    desc: 'A4 tax invoices, 80mm thermal slips & WhatsApp bills.',
+                    Icon: FileText,
+                    tag: 'A4 + 80MM'
+                  },
+                  {
+                    num: '04',
+                    href: '#analytics-showcase',
+                    title: 'Analytics',
+                    desc: 'Live GSTR-1 exports, margins & branch telemetry.',
+                    Icon: BarChart3,
+                    tag: 'LEDGER'
+                  }
+                ].map(mod => {
+                  const Icon = mod.Icon;
+                  return (
+                    <a
+                      key={mod.num}
+                      href={mod.href}
                       style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.62rem',
-                        padding: '2px 7px',
-                        borderRadius: 4,
-                        background: 'rgba(184, 255, 208, 0.1)',
-                        color: 'var(--id-mint)'
+                        textDecoration: 'none',
+                        padding: '22px 4px',
+                        borderTop: '1px solid var(--id-border)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: 12,
+                        transition: 'border-color 0.25s ease, transform 0.25s ease'
                       }}
                     >
-                      A4 + 80MM
-                    </span>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
-                      Invoicing
-                    </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
-                      Create and manage GST tax invoices &amp; WhatsApp bills.
-                    </div>
-                  </div>
-                </a>
-
-                {/* Module 4: Sparkline Bar Treatment */}
-                <a
-                  href="#analytics-showcase"
-                  style={{
-                    textDecoration: 'none',
-                    padding: '22px',
-                    borderRadius: 20,
-                    background:
-                      'linear-gradient(180deg, rgba(7, 19, 13, 0.7) 0%, rgba(0, 61, 35, 0.38) 100%)',
-                    border: '1px solid rgba(180, 255, 190, 0.18)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 14
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                    <BarChart3 size={22} color="#39F500" />
-                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 20 }}>
-                      {[7, 12, 10, 16, 20].map((h, i) => (
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span
-                          key={i}
                           style={{
-                            width: 4,
-                            height: h,
-                            borderRadius: 2,
-                            background: i === 4 ? '#39F500' : '#73FF75'
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.68rem',
+                            letterSpacing: '0.12em',
+                            color: 'var(--id-emerald-highlight)'
                           }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--id-text-primary)', marginBottom: 4 }}>
-                      Analytics
-                    </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.45 }}>
-                      Understand business performance.
-                    </div>
-                  </div>
-                </a>
+                        >
+                          {mod.num} // {mod.tag}
+                        </span>
+                        <Icon size={17} color="var(--id-green-primary)" />
+                      </div>
+                      <div>
+                        <div
+                          style={{
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: '1.16rem',
+                            fontWeight: 700,
+                            letterSpacing: '-0.02em',
+                            color: 'var(--id-text-primary)',
+                            marginBottom: 4
+                          }}
+                        >
+                          {mod.title}
+                        </div>
+                        <div style={{ fontSize: '0.82rem', color: 'var(--id-text-secondary)', lineHeight: 1.48 }}>
+                          {mod.desc}
+                        </div>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -799,8 +727,8 @@ export const WorkspaceAndPosSection: React.FC = () => {
             <div
               style={{
                 padding: '16px 24px',
-                background: 'rgba(3, 11, 7, 0.92)',
-                borderBottom: '1px solid rgba(180, 255, 190, 0.14)',
+                background: 'var(--id-bg-surface-deep)',
+                borderBottom: '1px solid var(--id-border-subtle)',
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
@@ -883,9 +811,9 @@ export const WorkspaceAndPosSection: React.FC = () => {
                   style={{
                     padding: '7px 14px',
                     borderRadius: 9999,
-                    background: isInterState ? 'rgba(115, 255, 117, 0.18)' : 'rgba(0, 61, 35, 0.55)',
-                    border: '1px solid rgba(115, 255, 117, 0.38)',
-                    color: 'var(--id-mint)',
+                    background: isInterState ? 'rgba(57, 245, 0, 0.18)' : 'var(--id-bg-surface)',
+                    border: '1px solid var(--id-border-strong)',
+                    color: 'var(--id-emerald-highlight)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.72rem',
                     cursor: 'pointer',
@@ -910,8 +838,8 @@ export const WorkspaceAndPosSection: React.FC = () => {
               <div
                 style={{
                   padding: '24px',
-                  borderRight: '1px solid rgba(180, 255, 190, 0.12)',
-                  background: 'rgba(4, 13, 9, 0.65)'
+                  borderRight: '1px solid var(--id-border-subtle)',
+                  background: 'var(--id-bg-surface-deep)'
                 }}
               >
                 {/* Simulated 1D/2D USB HID Barcode Laser Bar */}
@@ -921,8 +849,8 @@ export const WorkspaceAndPosSection: React.FC = () => {
                     overflow: 'hidden',
                     padding: '13px 16px',
                     borderRadius: 14,
-                    background: 'rgba(0, 61, 35, 0.28)',
-                    border: '1px solid rgba(115, 255, 117, 0.24)',
+                    background: 'var(--id-bg-surface)',
+                    border: '1px solid var(--id-border)',
                     marginBottom: 20,
                     display: 'flex',
                     alignItems: 'center',
@@ -978,11 +906,11 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           padding: '14px',
                           borderRadius: 16,
                           background: inCart
-                            ? 'linear-gradient(145deg, rgba(0, 61, 35, 0.55), rgba(7, 19, 13, 0.9))'
-                            : 'rgba(7, 19, 13, 0.75)',
+                            ? 'var(--id-bg-surface)'
+                            : 'var(--id-bg-surface-deep)',
                           border: inCart
-                            ? '1px solid rgba(115, 255, 117, 0.45)'
-                            : '1px solid rgba(180, 255, 190, 0.12)',
+                            ? '1px solid var(--id-border-strong)'
+                            : '1px solid var(--id-border-subtle)',
                           color: 'var(--id-text-primary)',
                           cursor: 'pointer',
                           transition: 'all 0.2s ease',
@@ -1345,11 +1273,11 @@ export const WorkspaceAndPosSection: React.FC = () => {
                             style={{
                               padding: '9px 6px',
                               borderRadius: 10,
-                              background: active ? '#39F500' : 'rgba(7, 19, 13, 0.9)',
-                              color: active ? '#030B07' : '#F3F3EF',
+                              background: active ? 'var(--id-green-primary)' : 'var(--id-bg-surface)',
+                              color: active ? '#030B07' : 'var(--id-text-primary)',
                               border: active
-                                ? '1px solid #73FF75'
-                                : '1px solid rgba(180, 255, 190, 0.16)',
+                                ? '1px solid var(--id-emerald-highlight)'
+                                : '1px solid var(--id-border)',
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.72rem',
                               fontWeight: 600,
@@ -1375,8 +1303,8 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           marginTop: 10,
                           padding: '10px 12px',
                           borderRadius: 12,
-                          background: 'rgba(0, 61, 35, 0.34)',
-                          border: '1px solid rgba(115, 255, 117, 0.28)',
+                          background: 'var(--id-bg-surface)',
+                          border: '1px solid var(--id-border)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: 12
@@ -1406,8 +1334,8 @@ export const WorkspaceAndPosSection: React.FC = () => {
                           marginTop: 10,
                           padding: '10px 12px',
                           borderRadius: 12,
-                          background: 'rgba(0, 61, 35, 0.34)',
-                          border: '1px solid rgba(184, 255, 208, 0.28)',
+                          background: 'var(--id-bg-surface)',
+                          border: '1px solid var(--id-border)',
                           fontSize: '0.75rem',
                           display: 'flex',
                           justifyContent: 'space-between',
