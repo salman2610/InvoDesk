@@ -17,11 +17,9 @@ export const CompactFooter: React.FC<{ theme: 'dark' | 'light' }> = ({ theme }) 
       style={{
         position: 'relative',
         zIndex: 3,
-        borderTop: '1px solid var(--id-border-subtle)',
-        background: theme === 'light' ? 'rgba(246, 248, 246, 0.92)' : 'rgba(3, 11, 7, 0.92)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        padding: '48px 0 80px'
+        borderTop: '1px solid var(--id-border)',
+        background: theme === 'light' ? '#F6F8F6' : '#05060A',
+        padding: '44px 0 72px'
       }}
     >
       <div className="id-container">

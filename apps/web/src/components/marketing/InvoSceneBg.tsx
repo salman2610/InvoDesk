@@ -106,10 +106,10 @@ export const InvoSceneBg: React.FC<InvoSceneBgProps> = ({ theme }) => {
     const billG = new THREE.Group();
     scene.add(billG);
 
-    // Studio environment softboxes
+    // Studio environment softboxes (brightened for crisp dark-mode gunmetal reflections)
     (() => {
       const es = new THREE.Scene();
-      es.background = new THREE.Color(0x040509);
+      es.background = new THREE.Color(0x161b26);
       const panel = (w: number, h: number, c: number, x: number, y: number, z: number) => {
         const m = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
@@ -119,11 +119,11 @@ export const InvoSceneBg: React.FC<InvoSceneBgProps> = ({ theme }) => {
         m.lookAt(0, 0, 0);
         es.add(m);
       };
-      panel(9, 5, 0xffffff, 0, 9, 3);
-      panel(3, 7, 0xffe2b0, -9, 3, 3);
-      panel(3, 7, 0x86a0ff, 9, 3, -4);
-      panel(12, 2.4, 0xcfd6ff, 0, 2.5, -10);
-      panel(6, 2, 0x40424e, 0, 1.5, 10);
+      panel(10, 6, 0xffffff, 0, 9, 4);
+      panel(4, 7, 0xffe8c2, -9, 4, 4);
+      panel(4, 7, 0x9cb4ff, 9, 4, -3);
+      panel(12, 3, 0xdce4ff, 0, 3, -10);
+      panel(8, 3, 0x7a859e, 0, 2.5, 10);
       const pm = new THREE.PMREMGenerator(renderer);
       scene.environment = pm.fromScene(es, 0.03).texture;
       pm.dispose();
@@ -146,16 +146,18 @@ export const InvoSceneBg: React.FC<InvoSceneBgProps> = ({ theme }) => {
       }
       return s;
     }
-    const keyL = spot(0xfff1dc, 2.4, -5, 10, 8, true);
-    const rimL = spot(0x6f8cff, 2.5, 6, 6, -7, false);
-    const cRimA = new THREE.Color(0x6f8cff);
+    const keyL = spot(0xfff1dc, 2.8, -5, 10, 8, true);
+    const rimL = spot(0x7fa2ff, 2.8, 6, 6, -7, false);
+    const frontFillL = spot(0xdce8ff, 2.1, 2.5, 4.5, 11, false);
+    const cRimA = new THREE.Color(0x7fa2ff);
     const cRimB = new THREE.Color(0x34d399);
     const cKeyA = new THREE.Color(0xfff1dc);
     const cKeyB = new THREE.Color(0xf4f1e6);
-    const kick = new THREE.PointLight(0xffcb85, 1.05, 16);
-    kick.position.set(3.5, 1.8, 4.5);
+    const kick = new THREE.PointLight(0xffcb85, 1.35, 18);
+    kick.position.set(3.5, 2.0, 4.8);
     scene.add(kick);
-    const slotLight = new THREE.PointLight(0xffc27a, 0.45, 8);
+    void frontFillL;
+    const slotLight = new THREE.PointLight(0xffc27a, 0.55, 8);
     slotLight.position.set(0, PY0 + 2.3, SZ + 0.2);
     scene.add(slotLight);
 
@@ -239,8 +241,8 @@ export const InvoSceneBg: React.FC<InvoSceneBgProps> = ({ theme }) => {
       return m;
     }
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0e0f13, roughness: 0.5, metalness: 0.3, envMapIntensity: 0.55 });
-    const lidMat = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.26, metalness: 0.4, envMapIntensity: 0.8 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x242933, roughness: 0.42, metalness: 0.35, envMapIntensity: 1.3 });
+    const lidMat = new THREE.MeshStandardMaterial({ color: 0x313845, roughness: 0.24, metalness: 0.45, envMapIntensity: 1.55 });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x030304, roughness: 0.8, metalness: 0.1 });
     const silver = new THREE.MeshStandardMaterial({ color: 0x9ea3ae, roughness: 0.25, metalness: 1, envMapIntensity: 0.9 });
     const goldM = new THREE.MeshStandardMaterial({ color: 0xb89a5c, roughness: 0.3, metalness: 1, envMapIntensity: 0.9 });
@@ -1347,10 +1349,10 @@ export const InvoSceneBg: React.FC<InvoSceneBgProps> = ({ theme }) => {
         tableMat.metalness = 0.15;
         tableMat.needsUpdate = true;
         hemiLight.color.setHex(0xd4e2f4);
-        hemiLight.groundColor.setHex(0x1f1c18);
-        hemiLight.intensity = 0.58;
-        keyL.intensity = 2.4;
-        renderer.toneMappingExposure = 1.48;
+        hemiLight.groundColor.setHex(0x28241e);
+        hemiLight.intensity = 0.78;
+        keyL.intensity = 2.8;
+        renderer.toneMappingExposure = 1.65;
       }
     };
     applyThemeRef.current = applyTheme;

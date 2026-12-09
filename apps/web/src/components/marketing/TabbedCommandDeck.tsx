@@ -225,7 +225,7 @@ export const TabbedCommandDeck: React.FC<TabbedCommandDeckProps> = ({
       style={{
         position: 'relative',
         zIndex: 3,
-        padding: 'clamp(64px, 9vh, 110px) 0'
+        padding: 'clamp(72px, 10vh, 120px) 0'
       }}
     >
       <div className="id-container">
@@ -241,11 +241,8 @@ export const TabbedCommandDeck: React.FC<TabbedCommandDeckProps> = ({
           }}
         >
           <div>
-            <div className="id-eyebrow" style={{ marginBottom: 12 }}>
-              INTERACTIVE PRODUCT STUDIO
-            </div>
             <h2 className="id-headline-lg">
-              Test, download, or <span className="id-serif-accent">launch.</span>
+              Try InvoDesk live — no sign-up required.
             </h2>
           </div>
 
@@ -264,10 +261,10 @@ export const TabbedCommandDeck: React.FC<TabbedCommandDeckProps> = ({
           >
             {(
               [
-                { id: 'pos', label: '01 Live POS' },
-                { id: 'downloads', label: '02 Desktop Builds' },
-                { id: 'trial', label: '03 7-Day Free Pass' },
-                { id: 'faq', label: '04 FAQ' }
+                { id: 'pos', label: 'Try Live Billing' },
+                { id: 'downloads', label: 'Desktop App' },
+                { id: 'trial', label: '7-Day Free Trial' },
+                { id: 'faq', label: 'FAQ' }
               ] as const
             ).map(t => {
               const active = activeTab === t.id;

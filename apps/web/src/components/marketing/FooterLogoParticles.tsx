@@ -34,7 +34,7 @@ export const FooterLogoParticles: React.FC<FooterLogoParticlesProps> = ({ theme 
     camera.position.set(0, 0, 8.6);
 
     // Sample InvoDesk Logo + Wordmark onto an offscreen canvas
-    const CW = 900;
+    const CW = 980;
     const CH = 320;
     const off = document.createElement('canvas');
     off.width = CW;
@@ -106,19 +106,15 @@ export const FooterLogoParticles: React.FC<FooterLogoParticlesProps> = ({ theme 
     ctx.fill();
     ctx.restore();
 
-    // Draw "InvoDesk" Wordmark on the right
+    // Draw "InvoDesk" Wordmark on the right (centered vertically, no tiny illegible subtext)
     ctx.font = '800 124px Inter, Arial, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     const w1 = ctx.measureText('Invo').width;
     ctx.fillStyle = '#F5F6F2';
-    ctx.fillText('Invo', 318, 152);
-    ctx.fillStyle = '#39F500';
-    ctx.fillText('Desk', 318 + w1, 152);
-
-    ctx.font = '600 20px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#73FF75';
-    ctx.fillText('GST BILLING  •  OFFLINE SQLITE POS  •  OPERATIONS', 322, 232);
+    ctx.fillText('Invo', 310, 162);
+    ctx.fillStyle = '#34D399';
+    ctx.fillText('Desk', 310 + w1, 162);
 
     // Sample pixels into particle targets
     const img = ctx.getImageData(0, 0, CW, CH).data;
@@ -214,6 +210,7 @@ export const FooterLogoParticles: React.FC<FooterLogoParticlesProps> = ({ theme 
       const h = wrap.clientHeight || 220;
       renderer.setSize(w, h, false);
       camera.aspect = w / Math.max(1, h);
+      camera.position.z = w < 540 ? 12.2 : w < 860 ? 9.8 : 7.8;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -314,15 +311,9 @@ export const FooterLogoParticles: React.FC<FooterLogoParticlesProps> = ({ theme 
       style={{
         position: 'relative',
         width: '100%',
-        height: 'clamp(150px, 20vw, 220px)',
+        height: 'clamp(160px, 20vw, 240px)',
         marginBottom: 28,
-        borderRadius: 20,
         overflow: 'hidden',
-        border: '1px solid var(--id-border-subtle)',
-        background:
-          theme === 'light'
-            ? 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.07) 0%, rgba(255, 255, 255, 0.65) 75%)'
-            : 'radial-gradient(ellipse at center, rgba(57, 245, 0, 0.06) 0%, rgba(3, 11, 7, 0.55) 75%)',
         cursor: 'crosshair'
       }}
       aria-label="Interactive InvoDesk Particle Logo"

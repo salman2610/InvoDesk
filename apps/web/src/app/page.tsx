@@ -9,9 +9,12 @@ import { ArrowUpRight, Store } from 'lucide-react';
 import './marketing.css';
 
 import { MarketingNav } from '@/components/marketing/MarketingNav';
+import { Preloader } from '@/components/marketing/Preloader';
 import { HeroAndStorySections } from '@/components/marketing/HeroAndStorySections';
-import { EditorialStoryBeats } from '@/components/marketing/EditorialStoryBeats';
+import { PlatformCapabilities } from '@/components/marketing/PlatformCapabilities';
+import { WorkflowArchitecture } from '@/components/marketing/WorkflowArchitecture';
 import { TabbedCommandDeck, DeckTab } from '@/components/marketing/TabbedCommandDeck';
+import { SpecsAndMetricsSection } from '@/components/marketing/SpecsAndMetricsSection';
 import { CompactFooter } from '@/components/marketing/CompactFooter';
 
 const InvoSceneBg = dynamic(
@@ -33,41 +36,17 @@ const InvoSceneBg = dynamic(
   }
 );
 
-const SCENE_STAGES = [
-  { label: '01 Scan', at: 0.04, start: 0, end: 0.1 },
-  { label: '02 Print', at: 0.28, start: 0.1, end: 0.5 },
-  { label: '03 Tear', at: 0.52, start: 0.5, end: 0.57 },
-  { label: '04 Sync', at: 0.65, start: 0.57, end: 0.75 },
-  { label: '05 Present', at: 0.88, start: 0.75, end: 1.01 }
-];
-
 export default function InvoDeskAdvertisingExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [showMobileBar, setShowMobileBar] = useState<boolean>(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [sceneProgress, setSceneProgress] = useState<number>(0);
+  const [preloaded, setPreloaded] = useState<boolean>(false);
   const [deckTab, setDeckTab] = useState<DeckTab>('pos');
   const [activeHeroModule, setActiveHeroModule] = useState<
     'Billing' | 'Inventory' | 'Sales' | 'Analytics' | null
   >(null);
-
-  useEffect(() => {
-    const onSceneProgress = (e: Event) => {
-      const detail = (e as CustomEvent<{ progress: number }>).detail;
-      if (detail && typeof detail.progress === 'number') {
-        setSceneProgress(detail.progress);
-      }
-    };
-    window.addEventListener('invoscene:progress', onSceneProgress);
-    return () => window.removeEventListener('invoscene:progress', onSceneProgress);
-  }, []);
-
-  const jumpToSceneRatio = (ratio: number) => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: Math.round(maxScroll * ratio), behavior: 'smooth' });
-  };
 
   useEffect(() => {
     try {
@@ -75,7 +54,7 @@ export default function InvoDeskAdvertisingExperience() {
       if (saved === 'light' || saved === 'dark') {
         setTheme(saved);
       }
-    } catch {}
+    } catch { }
   }, []);
 
   const handleToggleTheme = () => {
@@ -85,7 +64,7 @@ export default function InvoDeskAdvertisingExperience() {
       localStorage.setItem('invodesk_marketing_theme', next);
       localStorage.setItem('invodesk_theme', next);
       document.documentElement.setAttribute('data-theme', next);
-    } catch {}
+    } catch { }
   };
 
   useEffect(() => {
@@ -103,35 +82,57 @@ export default function InvoDeskAdvertisingExperience() {
   }, []);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!preloaded || typeof window === 'undefined') return;
     gsap.registerPlugin(ScrollTrigger);
 
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // 1. Hero Masked Editorial Curtain Entrance (Restrained expo.out, zero bounce)
-      const heroTl = gsap.timeline({ defaults: { ease: 'expo.out', force3D: true } });
+      // 1. Hero Kinetic Typography Entrance (fires right as Preloader lifts)
+      const heroTl = gsap.timeline({ delay: 0.36, defaults: { ease: 'expo.out', force3D: true } });
 
       heroTl
         .fromTo(
           '.hero-word',
-          { yPercent: 105 },
-          { yPercent: 0, duration: 0.88, stagger: 0.07 },
+          { yPercent: 118, skewY: 3 },
+          { yPercent: 0, skewY: 0, duration: 0.85, stagger: 0.08 },
           0
         )
         .fromTo(
           '.hero-char',
-          { yPercent: 112 },
-          { yPercent: 0, duration: 0.92, stagger: 0.032 },
-          0.08
+          { yPercent: 120, scale: 0.92 },
+          { yPercent: 0, scale: 1, duration: 0.88, stagger: 0.035 },
+          0.12
         )
         .fromTo(
           '.hero-stagger',
-          { y: 16 },
+          { y: 20 },
           { y: 0, duration: 0.72, stagger: 0.06 },
-          0.14
+          0.2
         );
+
+      // Scroll-driven kinetic split on Hero lines (Line 1 drifts left, Line 2 drifts right)
+      const heroLines = gsap.utils.toArray<HTMLElement>('#hero .hero-line');
+      if (heroLines[0]) {
+        gsap.to(heroLines[0], {
+          x: -54,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.35 }
+        });
+      }
+      if (heroLines[1]) {
+        gsap.to(heroLines[1], {
+          x: 54,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.35 }
+        });
+      }
+      gsap.to('#hero .hero-clarity', {
+        letterSpacing: '0.03em',
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.35 }
+      });
 
       // 2. Top Viewport Scroll-Linked Emerald Ribbon Progress Hairline
       if (progressBarRef.current) {
@@ -147,126 +148,121 @@ export default function InvoDeskAdvertisingExperience() {
         });
       }
 
-      // 3. Precision Editorial Headline Curtain Reveals (across Story Beats & Command Deck)
+      // 3. Kinetic Editorial Headline Curtain + Tracking Settle across all sections
       const headlines = gsap.utils.toArray<HTMLElement>('.id-headline-xl, .id-headline-lg');
       headlines.forEach(h => {
         gsap.fromTo(
           h,
-          { clipPath: 'inset(0 0 100% 0)', y: 18 },
+          { clipPath: 'inset(0 0 100% 0)', y: 42, x: -20, letterSpacing: '0.015em', opacity: 0.15 },
           {
             clipPath: 'inset(0 0 0% 0)',
             y: 0,
-            duration: 0.85,
+            x: 0,
+            letterSpacing: '-0.03em',
+            opacity: 1,
+            duration: 0.95,
             ease: 'expo.out',
             force3D: true,
             scrollTrigger: {
               trigger: h,
-              start: 'top 92%',
+              start: 'top 84%',
               once: true
             }
           }
         );
       });
 
-      // 4. Precision Monospace Hardware Tag Decode (subtle 320ms glyph settle)
-      const GLYPHS = '0123456789ABCDEF/';
-      const monoTags = gsap.utils.toArray<HTMLElement>('#story-beats .id-mono-tag, #command-deck .id-eyebrow');
-      monoTags.forEach(tag => {
-        const finalTxt = tag.textContent || '';
-        if (!finalTxt.trim()) return;
-        ScrollTrigger.create({
-          trigger: tag,
-          start: 'top 94%',
-          once: true,
-          onEnter: () => {
-            const state = { p: 0 };
-            gsap.to(state, {
-              p: 1,
-              duration: 0.42,
-              ease: 'power2.out',
-              onUpdate: () => {
-                const locked = Math.floor(state.p * finalTxt.length);
-                let out = '';
-                for (let i = 0; i < finalTxt.length; i++) {
-                  const ch = finalTxt[i];
-                  if (i < locked || ch === ' ' || ch === '/') out += ch;
-                  else out += GLYPHS[(i + Math.floor(state.p * 24)) % GLYPHS.length];
-                }
-                tag.textContent = out;
-              },
-              onComplete: () => {
-                tag.textContent = finalTxt;
-              }
-            });
-          }
-        });
-      });
-
-      // 5. Precision Numeric Counter Roll-up (79, 5,000, 15x)
-      const counters = gsap.utils.toArray<HTMLElement>('.id-count-up');
-      counters.forEach(el => {
-        const targetVal = Number(el.dataset.target || '0');
-        const suffix = el.dataset.suffix || '';
-        if (!targetVal) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 94%',
-          once: true,
-          onEnter: () => {
-            const obj = { val: 0 };
-            gsap.to(obj, {
-              val: targetVal,
-              duration: 0.9,
-              ease: 'power2.out',
-              onUpdate: () => {
-                el.textContent = Math.round(obj.val).toLocaleString('en-IN') + suffix;
-              }
-            });
-          }
-        });
-      });
-
-      // 4. Staggered Glass Card Batch Cascade (GPU-only, 100% readable)
-      ScrollTrigger.batch('.id-glass-card', {
-        start: 'top 95%',
-        once: true,
-        onEnter: batch => {
-          gsap.fromTo(
-            batch,
-            { y: 22 },
-            {
-              y: 0,
-              duration: 0.55,
-              stagger: 0.06,
-              ease: 'power3.out',
-              force3D: true,
-              overwrite: 'auto'
-            }
-          );
-        }
-      });
-
-      // 5. Signature Thread Connectors — Scroll-Scrubbed SVG Drawing
-      const threadPaths = gsap.utils.toArray<SVGPathElement>('.id-scrub-thread-path');
-      threadPaths.forEach(path => {
+      // 4. Staggered 3x2 Capabilities Matrix Cascade
+      const capCells = gsap.utils.toArray<HTMLElement>('.id-cap-cell');
+      if (capCells.length) {
         gsap.fromTo(
-          path,
-          { strokeDasharray: 160, strokeDashoffset: 160 },
+          capCells,
+          { y: 40, opacity: 0.15 },
           {
-            strokeDashoffset: 0,
-            ease: 'none',
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
-              trigger: path,
-              start: 'top 88%',
-              end: 'bottom 58%',
-              scrub: 0.4
+              trigger: '#capabilities',
+              start: 'top 76%',
+              once: true
             }
           }
         );
-      });
+      }
 
-      // 5. Right Editorial Rail Scroll-Spy Triggers
-      const trackedIds = ['hero', 'story-beats', 'command-deck', 'site-footer'];
+      // 5. Opposing Horizontal Reveal on Offline Sync Architecture
+      gsap.fromTo(
+        '.id-wf-left',
+        { x: -42, opacity: 0.2 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: '#workflow', start: 'top 78%', once: true }
+        }
+      );
+      gsap.fromTo(
+        '.id-wf-right',
+        { x: 42, opacity: 0.2 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: '#workflow', start: 'top 78%', once: true }
+        }
+      );
+      gsap.fromTo(
+        '.id-wf-row',
+        { y: 20, opacity: 0.2 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#workflow', start: 'top 74%', once: true }
+        }
+      );
+
+      // 6. Command Deck Studio Scale Lift
+      gsap.fromTo(
+        '#command-deck .id-glass-card',
+        { y: 36, scale: 0.97, opacity: 0.25 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.82,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#command-deck', start: 'top 80%', once: true }
+        }
+      );
+
+      // 7. Engineering Spec Table Row-by-Row Stagger
+      const specRows = gsap.utils.toArray<HTMLElement>('.id-spec-row');
+      if (specRows.length) {
+        gsap.fromTo(
+          specRows,
+          { x: -28, opacity: 0.18 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#architecture', start: 'top 80%', once: true }
+          }
+        );
+      }
+
+      // 4. Right/Top Morphing Navigation Scroll-Spy Triggers
+      const trackedIds = ['hero', 'capabilities', 'workflow', 'command-deck', 'architecture'];
       trackedIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -281,7 +277,7 @@ export default function InvoDeskAdvertisingExperience() {
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [preloaded]);
 
   return (
     <div
@@ -289,6 +285,9 @@ export default function InvoDeskAdvertisingExperience() {
       className="invodesk-marketing-root"
       data-marketing-theme={theme}
     >
+      {/* Short Kinetic Preloader */}
+      <Preloader theme={theme} onDone={() => setPreloaded(true)} />
+
       {/* Top Scroll-Linked Emerald Thread Indicator */}
       <div
         ref={progressBarRef}
@@ -321,75 +320,33 @@ export default function InvoDeskAdvertisingExperience() {
         onToggleTheme={handleToggleTheme}
       />
 
-      {/* Main Tight 4-Beat Awwwards Flow Floating Over the 3D Stage */}
+      {/* 6-Section Architectural Product Experience Over 3D Stage */}
       <main style={{ position: 'relative', zIndex: 3 }}>
-        {/* Beat 1: Hero & Compact Retail Segment Strip */}
+        {/* 1. Hero & Retail Segment Marquee */}
         <HeroAndStorySections
           activeHeroModule={activeHeroModule}
           setActiveHeroModule={setActiveHeroModule}
         />
 
-        {/* Beat 2: Alternating Floating Story Callouts Over Open 3D Stage */}
-        <EditorialStoryBeats onOpenTab={setDeckTab} />
+        {/* 2. Full-Width Swiss Hairline Capabilities Matrix */}
+        <PlatformCapabilities />
 
-        {/* Beat 3: Unified Tabbed Studio (Live POS, Desktop Downloads, 7-Day Free Pass, FAQ) */}
+        {/* 3. Offline SQLite WAL & Cloud Sync Live Inspector */}
+        <WorkflowArchitecture onOpenDeck={setDeckTab} />
+
+        {/* 4. Unified Interactive Studio (Live POS, Downloads, 7-Day Free Pass, FAQ) */}
         <TabbedCommandDeck
           activeTab={deckTab}
           setActiveTab={setDeckTab}
           theme={theme}
         />
 
-        {/* Beat 4: Compact Footer with Interactive InvoDesk Logo Particle Animation */}
+        {/* 5. Engineering & Hardware Verification Spec Table */}
+        <SpecsAndMetricsSection />
+
+        {/* 6. Footer with Interactive InvoDesk Particle Logo */}
         <CompactFooter theme={theme} />
       </main>
-
-      {/* Desktop Bottom-Left 3D Choreography Stage HUD */}
-      <div
-        className="id-desktop-only"
-        aria-label="3D Scene Story Stages"
-        style={{
-          position: 'fixed',
-          left: 24,
-          bottom: 22,
-          zIndex: 55,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 4,
-          padding: '6px 8px',
-          borderRadius: 999,
-          background: theme === 'light' ? 'rgba(255, 255, 255, 0.84)' : 'rgba(6, 12, 9, 0.72)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          border: '1px solid var(--id-border)',
-          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35)'
-        }}
-      >
-        {SCENE_STAGES.map(stage => {
-          const isActive = sceneProgress >= stage.start && sceneProgress < stage.end;
-          return (
-            <button
-              key={stage.label}
-              type="button"
-              onClick={() => jumpToSceneRatio(stage.at)}
-              style={{
-                background: isActive ? 'var(--id-green-primary)' : 'transparent',
-                color: isActive ? '#030B07' : 'var(--id-text-secondary)',
-                border: 'none',
-                borderRadius: 999,
-                padding: '5px 10px',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.64rem',
-                fontWeight: isActive ? 700 : 500,
-                letterSpacing: '0.06em',
-                cursor: 'pointer',
-                transition: 'all 0.22s ease'
-              }}
-            >
-              {stage.label}
-            </button>
-          );
-        })}
-      </div>
 
       {/* Mobile Persistent Quick-Access Conversion Pill Bar */}
       {showMobileBar && (

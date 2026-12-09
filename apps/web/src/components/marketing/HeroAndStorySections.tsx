@@ -140,7 +140,7 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
   return (
     <>
       {/* =====================================================================
-          04. HERO — RUN YOUR BUSINESS WITH CLARITY.
+          04. HERO — FULL-SCREEN 4-CORNER EDITORIAL SPREAD
           ===================================================================== */}
       <section
         id="hero"
@@ -149,211 +149,136 @@ export const HeroAndStorySections: React.FC<HeroAndStoryProps> = ({
           position: 'relative',
           minHeight: '100vh',
           display: 'flex',
-          alignItems: 'center',
-          paddingTop: 'clamp(108px, 13vh, 148px)',
-          paddingBottom: 'clamp(64px, 9vh, 108px)',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          paddingTop: 'clamp(92px, 11vh, 124px)',
+          paddingBottom: 'clamp(28px, 4.5vh, 46px)',
           zIndex: 3
         }}
       >
-        {/* Subtle editorial left-column legibility vignette over the 3D studio scene */}
         <div
-          aria-hidden="true"
+          className="id-container id-hero-grid"
           style={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            overflow: 'hidden'
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: 24
           }}
         >
+          {/* TOP ROW — Bigger 2-Line Hero Left + Highlighted Description Right */}
           <div
             style={{
-              position: 'absolute',
-              top: '18%',
-              left: '-4%',
-              width: 540,
-              height: 480,
-              background:
-                'radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, rgba(0, 42, 24, 0.08) 48%, transparent 74%)',
-              filter: 'blur(55px)'
-            }}
-          />
-        </div>
-
-        <div className="id-container">
-          <div
-            className="id-hero-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.02fr) minmax(0, 0.98fr)',
-              alignItems: 'center',
-              gap: 'clamp(32px, 4vw, 56px)'
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              gap: '24px 48px',
+              position: 'relative',
+              zIndex: 4,
+              marginTop: 'clamp(8px, 2vh, 24px)'
             }}
           >
-            {/* Left Column: Editorial Headline & Primary Conversion Controls */}
-            <div style={{ position: 'relative', zIndex: 4 }}>
-              <div
-                className="hero-stagger"
-                style={{
-                  display: 'inline-block',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'var(--id-text-secondary)',
-                  paddingBottom: 10,
-                  borderBottom: '1.5px solid var(--id-green-primary)',
-                  marginBottom: 26
-                }}
-              >
-                BUSINESS OPERATIONS PLATFORM
-              </div>
-
-              <h1 className="id-headline-hero" style={{ marginBottom: 28 }}>
-                <span className="id-mask-line">
-                  <span className="id-mask-inner hero-line">
-                    <span className="hero-word" style={{ display: 'inline-block', marginRight: '0.22em' }}>
-                      Run
-                    </span>
-                    <span className="hero-word" style={{ display: 'inline-block' }}>
-                      your
-                    </span>
+            <h1 className="id-headline-hero" style={{ maxWidth: 'min(860px, 100%)' }}>
+              <span className="id-mask-line">
+                <span className="id-mask-inner hero-line">
+                  <span className="hero-word" style={{ display: 'inline-block', marginRight: '0.2em' }}>
+                    Run
+                  </span>
+                  <span className="hero-word" style={{ display: 'inline-block', marginRight: '0.2em' }}>
+                    your
+                  </span>
+                  <span className="hero-word" style={{ display: 'inline-block' }}>
+                    business
                   </span>
                 </span>
-                <span className="id-mask-line">
-                  <span className="id-mask-inner hero-line">
-                    <span className="hero-word" style={{ display: 'inline-block', marginRight: '0.22em' }}>
-                      business
-                    </span>
-                    <span className="hero-word" style={{ display: 'inline-block' }}>
-                      with
-                    </span>
+              </span>
+              <span className="id-mask-line">
+                <span className="id-mask-inner hero-line">
+                  <span className="hero-word" style={{ display: 'inline-block', marginRight: '0.2em' }}>
+                    with
                   </span>
-                </span>
-                <span className="id-mask-line" style={{ paddingTop: 4 }}>
-                  <span
-                    className="id-mask-inner id-serif-accent hero-clarity"
-                    style={{ fontSize: '1.08em', paddingRight: 10 }}
-                  >
+                  <span className="id-serif-accent hero-clarity">
                     {'clarity.'.split('').map((ch, idx) => (
-                      <span
-                        key={idx}
-                        className="hero-char"
-                        style={{ display: 'inline-block' }}
-                      >
+                      <span key={idx} className="hero-char" style={{ display: 'inline-block' }}>
                         {ch}
                       </span>
                     ))}
                   </span>
                 </span>
-              </h1>
+              </span>
+            </h1>
 
-              <p
-                className="id-body-lead hero-stagger"
-                style={{
-                  maxWidth: 470,
-                  marginBottom: 38,
-                  color: 'var(--id-text-secondary)'
+            <p
+              className="id-body-lead hero-stagger"
+              style={{
+                maxWidth: 380,
+                marginLeft: 'auto',
+                textAlign: 'right',
+                color: 'var(--id-text-primary)',
+                fontSize: '1.05rem',
+                fontWeight: 500,
+                lineHeight: 1.55,
+                paddingTop: 8
+              }}
+            >
+              Billing, inventory, sales and operations —{' '}
+              <span style={{ color: 'var(--id-emerald-highlight)' }}>
+                all in one connected workspace.
+              </span>
+            </p>
+          </div>
+
+          {/* BOTTOM BAR — Buttons in Left Bottom Corner, Explore Prompt Bottom Right */}
+          <div
+            className="hero-stagger"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 18,
+              paddingTop: 18,
+              borderTop: '1px solid var(--id-border-subtle)',
+              position: 'relative',
+              zIndex: 4
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
+              <MagneticWrap strength={0.22}>
+                <a href="#command-deck" className="id-btn-primary">
+                  <span>Start Free Trial</span>
+                  <ArrowUpRight size={17} strokeWidth={2.2} />
+                </a>
+              </MagneticWrap>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setOverviewStep(0);
+                  setOverviewOpen(true);
                 }}
+                className="id-btn-ghost-play"
               >
-                Billing, inventory, sales and operations — all in one connected workspace.
-              </p>
-
-              {/* Hero CTAs matching the Reference Image */}
-              <div
-                className="hero-stagger"
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: 18
-                }}
-              >
-                <MagneticWrap strength={0.22}>
-                  <a href="#command-deck" className="id-btn-primary">
-                    <span>Start Free Trial</span>
-                    <ArrowUpRight size={17} strokeWidth={2.3} />
-                  </a>
-                </MagneticWrap>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOverviewStep(0);
-                    setOverviewOpen(true);
-                  }}
-                  className="id-btn-ghost-play"
-                >
-                  <span className="id-play-orb">
-                    <Play size={14} fill="currentColor" style={{ marginLeft: 2 }} />
-                  </span>
-                  <span>Watch Overview</span>
-                </button>
-              </div>
-
-              {/* Left-Anchored Verified Capability Strip (Exact Reference Styling) */}
-              <div
-                className="hero-stagger"
-                style={{
-                  marginTop: 52,
-                  maxWidth: 590,
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  paddingTop: 22,
-                  borderTop: '1.5px solid rgba(57, 245, 0, 0.55)'
-                }}
-              >
-                {[
-                  { val: '3-SEC', label: 'COUNTER CHECKOUT' },
-                  { val: 'SQLITE WAL', label: 'OFFLINE BILLING' },
-                  { val: 'GSTR-1', label: 'MULTI-SLAB GST' }
-                ].map((item, idx) => (
-                  <div
-                    key={item.val}
-                    style={{
-                      paddingLeft: idx === 0 ? 0 : 20,
-                      paddingRight: idx === 2 ? 0 : 16,
-                      borderRight: idx < 2 ? '1px solid rgba(180, 255, 190, 0.16)' : 'none'
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: '1.38rem',
-                        color: 'var(--id-text-primary)',
-                        letterSpacing: '0.02em',
-                        lineHeight: 1.1,
-                        whiteSpace: 'nowrap'
-                      }}
-                    >
-                      {item.val}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.66rem',
-                        color: 'var(--id-text-secondary)',
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
-                        marginTop: 6
-                      }}
-                    >
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                <span className="id-play-orb">
+                  <Play size={14} fill="currentColor" style={{ marginLeft: 2 }} />
+                </span>
+                <span>Watch Overview</span>
+              </button>
             </div>
 
-            {/* Right Column: Open Stage framing the 3D Thermal Printer & Receipt */}
-            <div
-              className="id-hide-mobile"
+            <a
+              href="#capabilities"
               style={{
-                position: 'relative',
-                minHeight: 'clamp(390px, 56vh, 580px)',
-                pointerEvents: 'none'
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                letterSpacing: '0.08em',
+                color: 'var(--id-text-secondary)',
+                textDecoration: 'none'
               }}
-            />
+            >
+              POS · INVENTORY · GST · SCROLL TO EXPLORE ↓
+            </a>
           </div>
         </div>
       </section>

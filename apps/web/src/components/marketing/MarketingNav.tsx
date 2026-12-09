@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown, Menu, X, Sun, Moon } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-import { MagneticWrap } from './MagneticWrap';
 
 interface MarketingNavProps {
   activeSection: string;
@@ -12,29 +11,12 @@ interface MarketingNavProps {
   onToggleTheme: () => void;
 }
 
-const NAV_DROPDOWNS = {
-  product: [
-    { label: '3D Print & Sync Flow', desc: 'Watch scan → print → tear → phone sync', href: '#story-beats' },
-    { label: 'Interactive POS Studio', desc: 'Test barcode scan, GST & dynamic UPI QR', href: '#command-deck' },
-    { label: 'Full Web POS Counter', desc: 'Launch the live counter workspace', href: '/pos' }
-  ],
-  solutions: [
-    { label: 'Retail Segments', desc: 'Supermarkets, pharmacies, fashion & grocery', href: '#positioning' },
-    { label: 'Offline SQLite WAL', desc: '5,000-bill local outbox & atomic locks', href: '#story-beats' },
-    { label: 'Native Desktop Builds', desc: 'Windows .exe & Linux .deb / AppImage', href: '#command-deck' }
-  ],
-  resources: [
-    { label: '7-Day Free Pass', desc: 'Instant tenant & terminal provisioning', href: '#command-deck' },
-    { label: 'Questions & Answers', desc: 'Trial permissions & hardware FAQ', href: '#command-deck' },
-    { label: 'Contact Licensing', desc: 'Reach Salmanul Faris directly', href: '#site-footer' }
-  ]
-};
-
-const RAIL_ITEMS = [
-  { id: 'hero', num: '01', label: 'Home' },
-  { id: 'story-beats', num: '02', label: 'Workflow' },
-  { id: 'command-deck', num: '03', label: 'Studio' },
-  { id: 'site-footer', num: '04', label: 'Connect' }
+const NAV_ITEMS = [
+  { id: 'hero', label: 'Overview', href: '#hero' },
+  { id: 'capabilities', label: 'Platform', href: '#capabilities' },
+  { id: 'workflow', label: 'Offline Sync', href: '#workflow' },
+  { id: 'command-deck', label: 'Studio', href: '#command-deck' },
+  { id: 'architecture', label: 'Specs', href: '#architecture' }
 ];
 
 export const MarketingNav: React.FC<MarketingNavProps> = ({
@@ -43,353 +25,275 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({
   onToggleTheme
 }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [openMenu, setOpenMenu] = useState<'product' | 'solutions' | 'resources' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navWrapRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0
+  });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 56);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const updatePill = () => {
+      const el = itemRefs.current[activeSection] || itemRefs.current.hero;
+      const wrap = navWrapRef.current;
+      if (!el || !wrap) return;
+      const wRect = wrap.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      setPillStyle({
+        left: eRect.left - wRect.left,
+        width: eRect.width,
+        opacity: 1
+      });
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [activeSection, scrolled]);
+
   return (
     <>
       <header
-        onMouseLeave={() => setOpenMenu(null)}
         style={{
           position: 'fixed',
-          top: 0,
+          top: scrolled ? 14 : 0,
           left: 0,
           right: 0,
           zIndex: 60,
-          padding: scrolled ? '12px 0' : '20px 0',
-          background: scrolled ? 'var(--id-bg-nav)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid var(--id-border-subtle)' : '1px solid transparent',
-          transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
+          display: 'flex',
+          justifyContent: 'center',
+          padding: scrolled ? '0 16px' : '0',
+          pointerEvents: 'none',
+          transition: 'top 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
         }}
       >
         <div
-          className="id-container"
           style={{
+            pointerEvents: 'auto',
+            width: '100%',
+            maxWidth: scrolled ? 860 : '100%',
+            padding: scrolled ? '8px 12px 8px 18px' : '20px clamp(24px, 5vw, 84px)',
+            borderRadius: scrolled ? 999 : 0,
+            background: scrolled
+              ? theme === 'light'
+                ? 'rgba(255, 255, 255, 0.86)'
+                : 'rgba(8, 13, 10, 0.78)'
+              : 'transparent',
+            backdropFilter: scrolled ? 'blur(18px)' : 'none',
+            WebkitBackdropFilter: scrolled ? 'blur(18px)' : 'none',
+            border: scrolled ? '1px solid var(--id-border)' : '1px solid transparent',
+            boxShadow: scrolled ? '0 20px 48px rgba(0, 0, 0, 0.28)' : 'none',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 24
+            gap: 16,
+            transition: 'all 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
           }}
         >
-          {/* Original InvoDesk Brand Lockup */}
+          {/* Brand */}
           <a
             href="#hero"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 11,
+              gap: 10,
               textDecoration: 'none',
-              color: 'var(--id-text-primary)'
+              color: 'var(--id-text-primary)',
+              flexShrink: 0
             }}
             aria-label="InvoDesk Home"
           >
-            <BrandLogo variant="mark" height={34} width={34} isDark={theme === 'dark'} />
+            <BrandLogo variant="mark" height={scrolled ? 28 : 32} width={scrolled ? 28 : 32} isDark={theme === 'dark'} />
             <span
               style={{
                 fontFamily: 'var(--font-ui)',
                 fontWeight: 700,
-                fontSize: '1.22rem',
+                fontSize: scrolled ? '1.05rem' : '1.18rem',
                 letterSpacing: '-0.03em',
-                color: 'var(--id-text-primary)'
+                transition: 'font-size 0.4s ease'
               }}
             >
               Invo<span style={{ color: 'var(--id-emerald-highlight)' }}>Desk</span>
             </span>
           </a>
 
-          {/* Center Navigation — Exact Items from Prompt & Reference */}
+          {/* Morphing Center Navigation Pill */}
           <nav
+            ref={navWrapRef}
             className="id-hide-tablet"
             aria-label="Primary Navigation"
             style={{
-              display: 'flex',
+              position: 'relative',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: 32,
-              position: 'relative'
+              gap: 4,
+              padding: 4,
+              borderRadius: 999,
+              background: scrolled
+                ? 'transparent'
+                : theme === 'light'
+                  ? 'rgba(255, 255, 255, 0.65)'
+                  : 'rgba(255, 255, 255, 0.05)',
+              border: scrolled ? 'none' : '1px solid var(--id-border-subtle)'
             }}
           >
-            {(
-              [
-                { key: 'product', label: 'Product' },
-                { key: 'solutions', label: 'Solutions' },
-                { key: 'resources', label: 'Resources' }
-              ] as const
-            ).map(item => (
-              <div
-                key={item.key}
-                style={{ position: 'relative' }}
-                onMouseEnter={() => setOpenMenu(item.key)}
-              >
-                <button
-                  type="button"
-                  className="id-nav-link"
-                  aria-expanded={openMenu === item.key}
-                  onClick={() => setOpenMenu(openMenu === item.key ? null : item.key)}
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: 4,
+                bottom: 4,
+                left: 0,
+                width: pillStyle.width,
+                transform: `translateX(${pillStyle.left}px)`,
+                opacity: pillStyle.opacity,
+                borderRadius: 999,
+                background: theme === 'light' ? 'rgba(9, 21, 14, 0.08)' : 'rgba(255, 255, 255, 0.12)',
+                transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+                pointerEvents: 'none'
+              }}
+            />
+            {NAV_ITEMS.map(item => {
+              const active = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  ref={el => {
+                    itemRefs.current[item.id] = el;
+                  }}
+                  href={item.href}
+                  style={{
+                    position: 'relative',
+                    zIndex: 1,
+                    padding: '7px 14px',
+                    borderRadius: 999,
+                    textDecoration: 'none',
+                    fontFamily: 'var(--font-ui)',
+                    fontSize: '0.82rem',
+                    fontWeight: active ? 600 : 500,
+                    color: active ? 'var(--id-text-primary)' : 'var(--id-text-secondary)',
+                    whiteSpace: 'nowrap',
+                    transition: 'color 0.25s ease'
+                  }}
                 >
-                  <span>{item.label}</span>
-                  <ChevronDown
-                    size={13}
-                    style={{
-                      opacity: 0.7,
-                      transform: openMenu === item.key ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.22s ease'
-                    }}
-                  />
-                </button>
-
-                {openMenu === item.key && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '100%',
-                      left: '-20px',
-                      paddingTop: 14,
-                      minWidth: 290,
-                      zIndex: 80
-                    }}
-                  >
-                    <div
-                      className="id-glass-card"
-                      style={{
-                        padding: 10,
-                        borderRadius: 16,
-                        background: 'rgba(5, 16, 11, 0.96)',
-                        border: '1px solid rgba(180, 255, 190, 0.18)'
-                      }}
-                    >
-                      {NAV_DROPDOWNS[item.key].map(sub => (
-                        <a
-                          key={sub.href + sub.label}
-                          href={sub.href}
-                          onClick={() => setOpenMenu(null)}
-                          style={{
-                            display: 'block',
-                            padding: '10px 12px',
-                            borderRadius: 10,
-                            textDecoration: 'none',
-                            transition: 'background 0.18s ease'
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.background = 'rgba(57, 245, 0, 0.08)';
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.background = 'transparent';
-                          }}
-                        >
-                          <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#F3F3EF' }}>
-                            {sub.label}
-                          </div>
-                          <div style={{ fontSize: '0.75rem', color: '#A5AEA7', marginTop: 2 }}>
-                            {sub.desc}
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-
-            <a href="#commercial-access" className="id-nav-link">
-              Pricing
-            </a>
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Right Theme Toggle, Auth & Primary CTA */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          {/* Right Controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               style={{
-                width: 38,
-                height: 38,
-                borderRadius: 9999,
+                width: 34,
+                height: 34,
+                borderRadius: 999,
                 background: 'var(--id-bg-surface)',
                 border: '1px solid var(--id-border)',
                 color: 'var(--id-text-primary)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.25s ease'
+                cursor: 'pointer'
               }}
             >
-              {theme === 'dark' ? <Sun size={15} color="#73FF75" /> : <Moon size={15} color="#15803D" />}
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
 
             <Link
               href="/pos"
               className="id-nav-link id-hide-mobile"
-              style={{ fontWeight: 500, color: 'var(--id-text-primary)' }}
+              style={{ fontSize: '0.82rem', padding: '0 6px', textDecoration: 'none' }}
             >
-              Sign in
+              POS
             </Link>
 
-            <MagneticWrap strength={0.2}>
-              <a
-                href="#commercial-access"
-                className="id-btn-primary id-nav-cta"
-                style={{
-                  padding: '10px 20px',
-                  fontSize: '0.84rem',
-                  width: 'auto',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                <span>Start Free Trial</span>
-                <ArrowUpRight size={15} strokeWidth={2.4} />
-              </a>
-            </MagneticWrap>
+            <a
+              href="#command-deck"
+              className="id-btn-primary id-hide-mobile"
+              style={{ padding: scrolled ? '8px 16px' : '10px 20px', fontSize: '0.82rem' }}
+            >
+              <span>Start Free Trial</span>
+              <ArrowUpRight size={14} strokeWidth={2.3} />
+            </a>
 
             <button
               type="button"
+              className="id-show-mobile"
               aria-label="Toggle Menu"
               onClick={() => setMobileOpen(!mobileOpen)}
               style={{
-                display: 'none',
-                background: 'rgba(180, 255, 190, 0.08)',
-                border: '1px solid rgba(180, 255, 190, 0.2)',
-                color: '#F3F3EF',
-                width: 40,
-                height: 40,
-                borderRadius: 10,
+                width: 36,
+                height: 36,
+                borderRadius: 999,
+                background: 'var(--id-bg-surface)',
+                border: '1px solid var(--id-border)',
+                color: 'var(--id-text-primary)',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer'
               }}
-              className="id-mobile-menu-trigger"
             >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </div>
-
-        <style>{`
-          @media (max-width: 960px) {
-            .id-mobile-menu-trigger {
-              display: inline-flex !important;
-            }
-          }
-        `}</style>
       </header>
 
-      {/* Mobile Full-Height Editorial Navigation Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 58,
-            background: 'rgba(3, 11, 7, 0.97)',
-            backdropFilter: 'blur(24px)',
+            background: theme === 'light' ? 'rgba(246, 248, 246, 0.96)' : 'rgba(5, 6, 10, 0.96)',
+            backdropFilter: 'blur(20px)',
             padding: '96px 24px 36px',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            overflowY: 'auto'
+            gap: 18
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            {[
-              { label: 'Product Workspace', href: '#workspace' },
-              { label: 'Interactive POS Showcase', href: '#pos-showcase' },
-              { label: 'Inventory & Stock', href: '#inventory-showcase' },
-              { label: 'Offline-First SQLite', href: '#offline-first' },
-              { label: 'Desktop Downloads', href: '#desktop-downloads' },
-              { label: 'Pricing & 7-Day Free Week', href: '#commercial-access' },
-              { label: 'FAQ', href: '#faq' }
-            ].map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '2rem',
-                  color: '#F3F3EF',
-                  textDecoration: 'none',
-                  borderBottom: '1px solid rgba(180, 255, 190, 0.1)',
-                  paddingBottom: 12
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 28 }}>
-            <Link
-              href="/pos"
-              onClick={() => setMobileOpen(false)}
-              className="id-btn-secondary"
-              style={{ width: '100%' }}
-            >
-              Sign in to Web POS
-            </Link>
-            <a
-              href="#commercial-access"
-              onClick={() => setMobileOpen(false)}
-              className="id-btn-primary"
-              style={{ width: '100%' }}
-            >
-              <span>Start Free Trial</span>
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-      )}
-
-      {/* Editorial Right Scroll Rail (Clean Reference Style with Green Active Underline) */}
-      <aside className="id-scroll-rail" aria-label="Section Progress">
-        {RAIL_ITEMS.map(item => {
-          const isActive = activeSection === item.id;
-          return (
+          {NAV_ITEMS.map(item => (
             <a
               key={item.id}
-              href={`#${item.id}`}
-              className={`id-rail-item ${isActive ? 'is-active' : ''}`}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
               style={{
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: 3
+                fontFamily: 'var(--font-serif)',
+                fontWeight: 700,
+                fontSize: '1.8rem',
+                color: 'var(--id-text-primary)',
+                textDecoration: 'none'
               }}
             >
-              <span
-                className="id-rail-num"
-                style={{
-                  color: isActive ? '#39F500' : 'rgba(188, 197, 190, 0.45)',
-                  fontWeight: isActive ? 600 : 400
-                }}
-              >
-                {item.num}
-              </span>
-              <span style={{ fontSize: '0.78rem' }}>{item.label}</span>
-              {isActive && (
-                <span
-                  style={{
-                    width: 24,
-                    height: 2,
-                    background: '#39F500',
-                    boxShadow: '0 0 8px rgba(57, 245, 0, 0.8)',
-                    marginTop: 2
-                  }}
-                />
-              )}
+              {item.label}
             </a>
-          );
-        })}
-      </aside>
+          ))}
+          <Link
+            href="/pos"
+            onClick={() => setMobileOpen(false)}
+            className="id-btn-secondary"
+            style={{ marginTop: 12 }}
+          >
+            Open Live POS
+          </Link>
+        </div>
+      )}
     </>
   );
 };

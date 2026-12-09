@@ -40,10 +40,7 @@ export const EditorialStoryBeats: React.FC<StoryBeatProps> = ({ onOpenTab }) => 
               padding: '28px 30px'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <span className="id-mono-tag" style={{ fontSize: '0.68rem', color: 'var(--id-emerald-highlight)' }}>
-                01 // PRINT ENGINE
-              </span>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 10 }}>
               <Printer size={18} color="var(--id-green-primary)" />
             </div>
 
@@ -77,10 +74,7 @@ export const EditorialStoryBeats: React.FC<StoryBeatProps> = ({ onOpenTab }) => 
               padding: '28px 30px'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <span className="id-mono-tag" style={{ fontSize: '0.68rem', color: 'var(--id-emerald-highlight)' }}>
-                02 // OFFLINE SQLITE WAL
-              </span>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 10 }}>
               <WifiOff size={18} color="var(--id-green-primary)" />
             </div>
 
@@ -145,10 +139,7 @@ export const EditorialStoryBeats: React.FC<StoryBeatProps> = ({ onOpenTab }) => 
               padding: '28px 30px'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <span className="id-mono-tag" style={{ fontSize: '0.68rem', color: 'var(--id-emerald-highlight)' }}>
-                03 // SYNC &amp; SETTLE
-              </span>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 10 }}>
               <Smartphone size={18} color="var(--id-green-primary)" />
             </div>
 
